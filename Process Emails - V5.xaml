@@ -1,0 +1,535 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Print_PDF_Directly" this:Print_PDF_Directly.destinationFolder="C:\Users\User.RCCHN0042\Desktop\Roller project\prints\" this:Print_PDF_Directly.baseFolder="C:\ProgramData\UiPath\Packages\looplink-cbre\" this:Print_PDF_Directly.webPageFiller=" (WS) " this:Print_PDF_Directly.EmailFolder="MyMail" this:Print_PDF_Directly.keyIndex="0" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:snm="clr-namespace:System.Net.Mail;assembly=System.Net.Mail" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System.Text.RegularExpressions" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="destinationFolder" Type="InArgument(x:String)" />
+    <x:Property Name="baseFolder" Type="InArgument(x:String)" />
+    <x:Property Name="pdfList" Type="InArgument(s:String[])" />
+    <x:Property Name="savePage" Type="InArgument(x:String)" />
+    <x:Property Name="addressJs" Type="InArgument(x:String)" />
+    <x:Property Name="cityJs" Type="InArgument(x:String)" />
+    <x:Property Name="relativePath" Type="InArgument(x:String)" />
+    <x:Property Name="mainURL" Type="InArgument(x:String)" />
+    <x:Property Name="webPageFiller" Type="InArgument(x:String)" />
+    <x:Property Name="emailAccount" Type="InArgument(x:String)" />
+    <x:Property Name="EmailFolder" Type="InArgument(x:String)" />
+    <x:Property Name="websiteName" Type="InArgument(x:String)" />
+    <x:Property Name="genericEmailFormat" Type="InArgument(x:String)" />
+    <x:Property Name="ignoreList" Type="InArgument(s:String[])" />
+    <x:Property Name="pageExtractionJs" Type="InArgument(x:String)" />
+    <x:Property Name="keyIndex" Type="InArgument(x:Int32)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>798,6623</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Print_PDF_Directly_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Java.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Print PDF Directly" sap:VirtualizedContainerService.HintSize="808,6558" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="ui:GenericValue" Name="subFinalDestinationUrl" />
+      <Variable x:TypeArguments="x:Boolean" Name="alreadyFound" />
+      <Variable x:TypeArguments="scg:List(x:String)" Default="[new List(Of String)]" Name="alreadySavedLinks" />
+      <Variable x:TypeArguments="scg:List(snm:MailMessage)" Name="mails" />
+      <Variable x:TypeArguments="x:String" Name="emailDate" />
+      <Variable x:TypeArguments="x:Int32" Default="1" Name="emailNumber" />
+      <Variable x:TypeArguments="x:Boolean" Name="ignoreFound" />
+      <Variable x:TypeArguments="x:String" Name="hostName" />
+      <Variable x:TypeArguments="x:Int32" Name="maxDownloads" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InputDialog Options="{x:Null}" OptionsString="{x:Null}" DisplayName="Input dialog" sap:VirtualizedContainerService.HintSize="746,239" sap2010:WorkflowViewState.IdRef="InputDialog_1" IsPassword="False" Label="Please enter maximum download" Title="Max Downloads">
+      <ui:InputDialog.Result>
+        <OutArgument x:TypeArguments="x:Int32">[maxDownloads]</OutArgument>
+      </ui:InputDialog.Result>
+    </ui:InputDialog>
+    <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="746,6168" sap2010:WorkflowViewState.IdRef="DoWhile_1">
+      <DoWhile.Variables>
+        <Variable x:TypeArguments="x:Int32" Default="0" Name="mailCount" />
+      </DoWhile.Variables>
+      <DoWhile.Condition>[Not mailCount.Equals(0)]</DoWhile.Condition>
+      <Sequence DisplayName="Process Email in batch" sap:VirtualizedContainerService.HintSize="700,6004" sap2010:WorkflowViewState.IdRef="Sequence_19">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <ui:GetOutlookMailMessages Filter="{x:Null}" FilterByMessageIds="{x:Null}" TimeoutMS="{x:Null}" Account="[emailAccount]" DisplayName="Get outlook mail messages" GetAttachements="False" sap:VirtualizedContainerService.HintSize="638,25" sap2010:WorkflowViewState.IdRef="GetOutlookMailMessages_1" MailFolder="[EmailFolder]" MarkAsRead="True" Messages="[mails]" OnlyUnreadMessages="True" OrderByDate="NewestFirst" Top="5" />
+        <Assign sap:VirtualizedContainerService.HintSize="638,82" sap2010:WorkflowViewState.IdRef="Assign_18">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:Int32">[mailCount]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:Int32">[mails.Count]</InArgument>
+          </Assign.Value>
+        </Assign>
+        <ui:ForEach x:TypeArguments="snm:MailMessage" CurrentIndex="{x:Null}" DisplayName="For each emai" sap:VirtualizedContainerService.HintSize="638,5706" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[mails]">
+          <ui:ForEach.Body>
+            <ActivityAction x:TypeArguments="snm:MailMessage">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="snm:MailMessage" Name="item" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Body for email" sap:VirtualizedContainerService.HintSize="604,5520" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="scg:IEnumerable(str:Match)" Name="regMatces" />
+                  <Variable x:TypeArguments="x:String" Name="mailContent" />
+                  <Variable x:TypeArguments="x:Int32" Default="1" Name="counter" />
+                  <Variable x:TypeArguments="sd:DataRow" Name="emailMetaData" />
+                  <Variable x:TypeArguments="x:Int32" Default="1" Name="pageNumber" />
+                  <Variable x:TypeArguments="x:Int32" Default="1" Name="bidClerkCount" />
+                  <Variable x:TypeArguments="x:Boolean" Name="savedApdf" />
+                  <Variable x:TypeArguments="x:Boolean" Default="False" Name="atLeast1PDFSaved" />
+                  <Variable x:TypeArguments="x:String" Name="day" />
+                  <Variable x:TypeArguments="x:String" Name="month" />
+                  <Variable x:TypeArguments="x:String" Name="year" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign sap:VirtualizedContainerService.HintSize="562,82" sap2010:WorkflowViewState.IdRef="Assign_11">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[mailContent]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[item.Body.ToString]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ui:WriteTextFile File="{x:Null}" DisplayName="Write text file" FileName="Temp.txt" sap:VirtualizedContainerService.HintSize="562,133" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[mailContent]" />
+                <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="562,90" sap2010:WorkflowViewState.IdRef="WriteLine_3" Text="[item.Headers(&quot;Date&quot;).ToString]" />
+                <Assign sap:VirtualizedContainerService.HintSize="562,82" sap2010:WorkflowViewState.IdRef="Assign_21">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[day]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[Split(item.Headers("Date"), " ")(1)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="562,82" sap2010:WorkflowViewState.IdRef="Assign_22">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[Split(item.Headers("Date"), " ")(2)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="562,82" sap2010:WorkflowViewState.IdRef="Assign_23">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[year]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[Split(item.Headers("Date"), " ")(3)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[month]" sap:VirtualizedContainerService.HintSize="562,380" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                  <Switch.Default>
+                    <Assign sap:VirtualizedContainerService.HintSize="262,62" sap2010:WorkflowViewState.IdRef="Assign_36">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">01</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </Switch.Default>
+                  <Assign x:Key="Jan" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_24">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">01</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Feb" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_25">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">02</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Mar" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_26">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">03</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Apr" sap:VirtualizedContainerService.HintSize="434,81" sap2010:WorkflowViewState.IdRef="Assign_27">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">04</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="May" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_28">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">05</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Jun" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_29">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">06</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Jul" sap:VirtualizedContainerService.HintSize="434,81" sap2010:WorkflowViewState.IdRef="Assign_30">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">07</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Aug" sap:VirtualizedContainerService.HintSize="434,81" sap2010:WorkflowViewState.IdRef="Assign_31">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">08</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Sep" sap:VirtualizedContainerService.HintSize="434,81" sap2010:WorkflowViewState.IdRef="Assign_32">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">09</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Oct" sap:VirtualizedContainerService.HintSize="434,81" sap2010:WorkflowViewState.IdRef="Assign_33">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">10</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Nov" sap:VirtualizedContainerService.HintSize="434,81" sap2010:WorkflowViewState.IdRef="Assign_34">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">11</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign x:Key="Dec" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_35">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[month]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">12</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Switch>
+                <Assign sap:VirtualizedContainerService.HintSize="562,82" sap2010:WorkflowViewState.IdRef="Assign_13">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[emailDate]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[year +"-"+month+"-"+day]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <If Condition="[Split(item.From.User,&quot;=&quot;).Length&gt;1]" sap:VirtualizedContainerService.HintSize="562,346" sap2010:WorkflowViewState.IdRef="If_2">
+                  <If.Then>
+                    <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_15">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[hostName]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[Split(item.From.User,"=")(1)]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </If.Then>
+                  <If.Else>
+                    <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_16">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[hostName]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[item.From.Host]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                  </If.Else>
+                </If>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke getEmailMetaData workflow" sap:VirtualizedContainerService.HintSize="562,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="getEmailMetaData.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="emailHost">[hostName]</InArgument>
+                    <OutArgument x:TypeArguments="sd:DataRow" x:Key="emailMetaData">[emailMetaData]</OutArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="emailType">[websiteName]</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <If Condition="[emailMetaData.Item(25).ToString.Length.Equals(0)]" sap:VirtualizedContainerService.HintSize="562,375" sap2010:WorkflowViewState.IdRef="If_3">
+                  <If.Then>
+                    <Sequence DisplayName="" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Login to Website workflow" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="Login to Website.xaml">
+                      <ui:InvokeWorkflowFile.Arguments>
+                        <InArgument x:TypeArguments="x:String" x:Key="url">[emailMetaData.Item(27).ToString]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="userName">[emailMetaData.Item(25).ToString]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="password">[emailMetaData.Item(26).ToString]</InArgument>
+                        <InArgument x:TypeArguments="x:String" x:Key="loginCodeJs">[emailMetaData.Item(28).ToString]</InArgument>
+                      </ui:InvokeWorkflowFile.Arguments>
+                    </ui:InvokeWorkflowFile>
+                  </If.Else>
+                </If>
+                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Trim Page workflow" sap:VirtualizedContainerService.HintSize="562,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Trim Page.xaml">
+                  <ui:InvokeWorkflowFile.Arguments>
+                    <InArgument x:TypeArguments="x:String" x:Key="websiteName">[emailMetaData.Item(0).ToString]</InArgument>
+                    <InOutArgument x:TypeArguments="x:String" x:Key="webData">[mailContent]</InOutArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="mailOrPage">M</InArgument>
+                  </ui:InvokeWorkflowFile.Arguments>
+                </ui:InvokeWorkflowFile>
+                <ui:WriteTextFile File="{x:Null}" DisplayName="Write text file" FileName="After Trim.txt" sap:VirtualizedContainerService.HintSize="562,133" sap2010:WorkflowViewState.IdRef="WriteTextFile_2" Text="[mailContent]" />
+                <If Condition="[emailMetaData.Item(0).ToString.Equals(&quot;Bidclerk-Email&quot;)]" sap:VirtualizedContainerService.HintSize="562,302" sap2010:WorkflowViewState.IdRef="If_5">
+                  <If.Then>
+                    <ui:Matches FirstMatch="{x:Null}" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Matches_2" Input="[mailContent]" IsBuilderTabModified="False" Pattern="View Project(.*?)&lt;(.*?)&gt;" RegexOption="IgnoreCase, Compiled" Result="[regMatces]" />
+                  </If.Then>
+                  <If.Else>
+                    <ui:Matches FirstMatch="{x:Null}" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Matches_1" Input="[mailContent]" IsBuilderTabModified="False" Pattern="https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.\*~#?&amp;//|=]*)" RegexOption="IgnoreCase, Compiled" Result="[regMatces]" />
+                  </If.Else>
+                </If>
+                <ui:ForEach x:TypeArguments="x:Object" CurrentIndex="{x:Null}" DisplayName="For each" sap:VirtualizedContainerService.HintSize="562,1923" sap2010:WorkflowViewState.IdRef="ForEach`1_4" Values="[regMatces]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="item" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="528,1737" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:Boolean" Default="False" Name="pdfFound" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append line" FileName="URL.txt" sap:VirtualizedContainerService.HintSize="486,133" sap2010:WorkflowViewState.IdRef="AppendLine_1" Text="[item.ToString]" UseDefaultEncoding="False" />
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke CheckIfURLExists workflow" sap:VirtualizedContainerService.HintSize="486,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="CheckIfURLExists.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="s:String[]" x:Key="urlList">[Split(emailMetaData.Item(21).ToString,",")]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="url">[item.ToString]</InArgument>
+                            <OutArgument x:TypeArguments="x:Boolean" x:Key="urlFound">[ignoreFound]</OutArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="type" />
+                          </ui:InvokeWorkflowFile.Arguments>
+                        </ui:InvokeWorkflowFile>
+                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke CheckIfAlredyOpened workflow" sap:VirtualizedContainerService.HintSize="486,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="CheckIfAlredyOpened.xaml">
+                          <ui:InvokeWorkflowFile.Arguments>
+                            <InArgument x:TypeArguments="s:String[]" x:Key="urlList">[alreadySavedLinks.ToArray]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="url">[item.ToString]</InArgument>
+                            <OutArgument x:TypeArguments="x:Boolean" x:Key="urlFound">[alreadyFound]</OutArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="type" />
+                          </ui:InvokeWorkflowFile.Arguments>
+                        </ui:InvokeWorkflowFile>
+                        <If Condition="[Not ignoreFound And Not alreadyFound]" sap:VirtualizedContainerService.HintSize="486,866" sap2010:WorkflowViewState.IdRef="If_1">
+                          <If.Then>
+                            <Sequence sap:VirtualizedContainerService.HintSize="452,684" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <If Condition="[emailMetaData.Item(0).ToString.Equals(&quot;Bidclerk-Email&quot;)]" sap:VirtualizedContainerService.HintSize="410,596" sap2010:WorkflowViewState.IdRef="If_4">
+                                <If.Then>
+                                  <Sequence sap:VirtualizedContainerService.HintSize="376,301" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                                    <Sequence.Variables>
+                                      <Variable x:TypeArguments="scg:IEnumerable(str:Match)" Name="bidClerkLinks" />
+                                    </Sequence.Variables>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:Matches FirstMatch="{x:Null}" sap:VirtualizedContainerService.HintSize="334,60" sap2010:WorkflowViewState.IdRef="Matches_3" Input="[item.ToString]" IsBuilderTabModified="False" Pattern="https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6}\b([-a-zA-Z0-9@:%_\+.~#?&amp;//=]*)" RegexOption="IgnoreCase, Compiled" Result="[bidClerkLinks]" />
+                                    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke ProcessBidclerProject workflow" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="ProcessBidclerProject.xaml">
+                                      <ui:InvokeWorkflowFile.Arguments>
+                                        <InArgument x:TypeArguments="x:String" x:Key="url">[bidClerkLinks(0).toString]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="baseFolder">[baseFolder]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="destinationFolder">[destinationFolder]</InArgument>
+                                        <InArgument x:TypeArguments="x:String" x:Key="mailDate">[emailDate]</InArgument>
+                                        <InOutArgument x:TypeArguments="x:Int32" x:Key="downloadCounter">[bidClerkCount]</InOutArgument>
+                                        <InArgument x:TypeArguments="x:Int32" x:Key="maxDownload">[maxDownloads]</InArgument>
+                                      </ui:InvokeWorkflowFile.Arguments>
+                                    </ui:InvokeWorkflowFile>
+                                  </Sequence>
+                                </If.Then>
+                                <If.Else>
+                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke ProcessPage - V5 workflow" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ProcessPage - V5.xaml">
+                                    <ui:InvokeWorkflowFile.Arguments>
+                                      <InArgument x:TypeArguments="x:String" x:Key="url">[item.ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="destinationFolder">[destinationFolder]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="baseFolder">[baseFolder]</InArgument>
+                                      <InArgument x:TypeArguments="s:String[]" x:Key="pdflist">[Split(emailMetaData.Item(18).ToString,",")]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="id">[counter.ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="addressJs">[emailMetaData.Item(2).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="cityJs">[emailMetaData.Item(3).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="relativePath">[emailMetaData.Item(12).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="mainURL">[emailMetaData.Item(13).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="webPageFiller">[emailMetaData.Item(14).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="savePage">[emailMetaData.Item(15).ToString]</InArgument>
+                                      <InOutArgument x:TypeArguments="scg:List(x:String)" x:Key="alreadySavedLinks">[alreadySavedLinks]</InOutArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="propertyTypeJS">[emailMetaData.Item(17).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="fileDate">[emailDate]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="websiteName">[emailMetaData.Item(0).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="pageExtractionJs">[emailMetaData.Item(19).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="genericEmailFormat">[emailMetaData.Item(20).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:Int32" x:Key="emailNumber">[emailNumber]</InArgument>
+                                      <InArgument x:TypeArguments="s:String[]" x:Key="ignoreList">[Split(emailMetaData.Item(21).ToString,",")]</InArgument>
+                                      <InOutArgument x:TypeArguments="x:Int32" x:Key="pageNumber">[pageNumber]</InOutArgument>
+                                      <InOutArgument x:TypeArguments="x:Int32" x:Key="subIds">[counter]</InOutArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="articleTitleJs">[emailMetaData.Item(24).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="isArticle">[emailMetaData.Item(23).ToString]</InArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="argument1" />
+                                      <InArgument x:TypeArguments="x:String" x:Key="articleDateJS" />
+                                      <OutArgument x:TypeArguments="x:Boolean" x:Key="savedAPdf">[savedApdf]</OutArgument>
+                                      <InArgument x:TypeArguments="x:String" x:Key="websiteDelay" xml:space="preserve"> 00:00:00</InArgument>
+                                    </ui:InvokeWorkflowFile.Arguments>
+                                  </ui:InvokeWorkflowFile>
+                                </If.Else>
+                              </If>
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_22" />
+                          </If.Else>
+                        </If>
+                        <If Condition="[savedApdf and Not atLeast1PDFSaved]" sap:VirtualizedContainerService.HintSize="486,264" sap2010:WorkflowViewState.IdRef="If_7">
+                          <If.Then>
+                            <Assign sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_19">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Boolean">[atLeast1PDFSaved]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_23" />
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <Assign sap:VirtualizedContainerService.HintSize="562,82" sap2010:WorkflowViewState.IdRef="Assign_17">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="scg:List(x:String)">[alreadySavedLinks]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="scg:List(x:String)">[new List(Of String)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign sap:VirtualizedContainerService.HintSize="562,82" sap2010:WorkflowViewState.IdRef="Assign_14">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Int32">[emailNumber]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Int32">[emailNumber +1]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <If Condition="[Not atLeast1PDFSaved]" sap:VirtualizedContainerService.HintSize="562,270" sap2010:WorkflowViewState.IdRef="If_6">
+                  <If.Then>
+                    <ui:MoveOutlookMessage Account="[emailAccount]" DisplayName="Move Outlook Mail Message" sap:VirtualizedContainerService.HintSize="334,88" sap2010:WorkflowViewState.IdRef="MoveOutlookMessage_1" MailFolder="Failed" MailMessage="[item]" />
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="" sap2010:WorkflowViewState.IdRef="Sequence_24" />
+                  </If.Else>
+                </If>
+              </Sequence>
+            </ActivityAction>
+          </ui:ForEach.Body>
+        </ui:ForEach>
+      </Sequence>
+    </DoWhile>
+  </Sequence>
+</Activity>

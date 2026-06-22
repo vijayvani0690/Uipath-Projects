@@ -1,0 +1,119 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Sequence1" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="Sequence1_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Java.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Sequence1" sap:VirtualizedContainerService.HintSize="1284,621.6566666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: Commercial Property For Sale | Crexi" sap:VirtualizedContainerService.HintSize="484,440" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="1b1bdee5-00ce-4a69-8c05-1a4f45e482ce" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,199" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Crexi Sale Search flow.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="416,139" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Crexi Sale Search flow.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="x:String" x:Key="searchString">
+                  <Literal x:TypeArguments="x:String">Arizona</Literal>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="propertyTypes">
+                  <Literal x:TypeArguments="x:String">Retail,Hospitality</Literal>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="fromDate">
+                  <Literal x:TypeArguments="x:String">1/05/2022</Literal>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="toDate">
+                  <Literal x:TypeArguments="x:String">1/13/2022</Literal>
+                </InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="crexiType">
+                  <Literal x:TypeArguments="x:String">Crexi Sale</Literal>
+                </InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1176" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABEISURBVGhDxZkLWFXlmsc5R6c8XRSvqNw2sIHNvrAvsIHNhs39fldCUWBjCEqK5LW8IFqhZhpIIokXFDU7pmHlkJ4sKk2zPHmamTqeToUVdplKUptzNHD95/2+tdZmw9BlzjQz3/P8n//7vt/arN/7fd9aGx5cfo1x9/BhrtMnjil9OMCzvlXn134+Mrjrw2hDz1fxofgq3owPbcaety3arnZTYOfD/p71KeNdcz1G3KaQPv7/Mxj0HE+36nZDQKcMKrpTHCfnor6MC5FEcaxJOBmqulDgNtb+f9oMA1+qmFz712j9la/iQgQORjADnIEzSAlUrsm5GIfgixij8GUsNURqCPRu/V9vZKliEoHLR0OEcICReC2GAYor/QXFHJLFEqgYm3guSo6Zm7DEe2KtdLtfb7CVeTlUc4GvHl9BBjPQHaDSqspAMrgjj5HrJnxuM1CD5FxGnjM/F67p+tV2o8BtnP2DKH1P/0qaRCAHqDOsJBnKZhScIR31aAbKYoLm4P26zOeMeD9S15M8dlSuhPGPDbadMqwMJq8mgxOdAJlLgBxSWknRRVAGdplB8lhPjZHL0DYDj0XJMXm0AYs83f6xI7XYa2Kt8+r2wzjFDIBcXjUeSyB8Toqda5ej9NQIwTEnQObdUsy82+oUi05NTPjvNcFebfI2/+S2Sy4CiivGYwYkO6vJQFKdg8l1AmaQ/RKhZX3GFBksFLiNtkt4Pz3Yw/Nni+4KB2TbTjfl285yJzlWUXK6mRgzMHIZstsaLK4kcwYl+yBx0EExl1XUv4arr3jc/k8//2CfC1d3DVhFBsRiCcjZeSwDOsuxioNzCTBSJzgAWSxBfmphcTDFopzzTy1aoUPvf0HCHHqwB8axikxO4AMB+2G4hlhVBie7CMhAZCcgAv/UqcYAxZzN9bsoHdcndM39nm5rJNyB47ZxdygeWxjbv5oERT9EfqAkoP6YzXGXRUDdqVZc3dWMG++8jd7PL8Mxeq9BuHoety5tQt+FbPSdCyWFoPdNk9D3ZoiYM5djmutzzPHYoW9eCu5xvWuYq4TdPxRzTXtse3LxTrpZgnWC44ASsLRKzqv6RX4qh/6lQ/j3F6iRTAnKKPS+aRB6zxoIWAI9x+vUIKsZeSzWxLymbOLAXbht7B0K01NTEEKqfCTZAca2eSC0KLbVXLSlPQ2P4ta1axKaOD7vEXDsTzexo/MGWkivXvwBH3zRJ81Ko+8a7chGAjIQqJ67CCvnpLOsJooaJAXz+jd/0A7chTE2r1LDgRzBeCAXpgN56LgnXAIUz+mAs8jOKsXsPH63c5tEI44XLtzE3D3fw1z7HcLWXOVuXiOJ4pyG63TND9LV4rj1WbMMhr6zeorJKb7FwKWY5sW5M1pqisXBWDBtXLWE7+Kiqou7YNifIzB41kjJxlQRVoL+JIJBk8uy6HClYYOEwFb8Fua0iuChEnAoiyXxOnOpKXYt+4w8aCc4lCgdHSedBEtOYs5jqvWe1fD6ySZFJ4dnx0e/L1vQUwPG/bkwkJhvnWMVPonQCLTSHJjFl6S8OzdZkI8NA8mqvzYAOGR1vxw1p3km9hlHE/SQ972TSpAaofcMA9RSrCXg/rjvDHMNSe2oud75W1eXkSFuOYZ9ORgs665svGfTCZfCGThrQgvml8LVwvVjR8Ub06jYfZ1Ae5wkwpoG1Hr6c5qT83L6rDyEq29J0ATIxWA1lAexnBqgnDlrgudqlKSNKnWZPENTr2/Lhqgc7qyB4LYsYUNVtAO6K1yDrggNuvOSpVsCz9OZZyBDS2xiaPXPPf/OTemn0XP9VoQDTlSQw6kRchU1w2IV1+YFExpc/B60dAbvzYZub5bg3IRub6bA6ueSDODwkr59fL10OyBj81UYa3r6RUAD8h+T03WznXbh1qdbJWgCfCNQYOpjolyqOc2pcGS9x1GXoE0JXcF7szCUdHsyhcK6BKHLHCR8TOoKU+Pvf3yL3+wivRYNBMDEQOT4p3VliFqP41kQvjvHAQla1JlADt172p81QrUAyv0JnuUB+OiwT5eLdk+GELyHgEk6rkweszqLWe35HCNv4GNqQH54X3n/B+gJiGuV5BKg6M415zo5u54kX/OcfIxudBNgAAfte8PfyUX1nlYK1Az3vjeU+PpFnx4XXWsmtK0ES/5jSmhMxcehKuGjkEBBvBPQ/MrfEUwQsmTYAbUhYhneub7t5b9JP5Weg9NKBkjy45Cyek/7Cn2n/fg8r7GY3EXTmi5oCXKgMqDdTaJYsztdUJMayiLwUYjK0QC7qQzhLN1P5IPnIh76FjO2/BU1jQex4pH1qFy4GBWzC4RHVs4UWjbk4VRrOL7vpKNz2lfUG36sEfSe8qHmyCl2Cdqa0qPenSZoGDCJxcw1u9J5zurqXWlCWHMq3rWq6Ze0bt7A0XduQLfyCrQrv+XO4Lg7x4Ncvtby0NdYd7QbK+o2Qx8Rj+iMe5CQVwRbRj7Sp07DvPsq8OCyaixauADb18/D++05uP4ynf9TCtoFHwInnVJQUz5wUW6M7WKQTEEE6gAnl8XqTA9WW/G38+d4A5fpwWNAokS4oTVwbtoT3Tj+1r/hmRdfgrePCm6TfeHuHQA3dx8o/DXwVRlgtVhQVjIF+Xmp2LRyFp7bWo6nt5TjoyMmDt57yktg+vCQe5eLxzxTu3pnOq2yCKvemTYgDtqZKjDxOl13/nALb4CN0p1XoSEoDUGK/uPSrvwGS9o+xImzb+H0v7yPdVu2YfwEL3h6+WHc+MlQB6qg12opngST0YiK0nxMzYjF5pWl6Ni1CI0LE7B1cZrwh01BuPmaF3pf9xRONrp1ukycrq4X4URY3oyUM6l2pFADzFMFpun1ORI+0P7Hm1Cv+BZqAuSimMHy2iAVN3XhxJmzePH103jt/LuoWbcJapWGpEaUMRhxYSZEmUMQpPSHWqtD1Vw77p15DzYvnYIjm2Zg3+Pz0FJbgqo4P7y9k34vOuWJzfNHNbiMsriXMkgOuiMVTLyZHbLEmigxP/f5u1ILgH3HNQQRoCwGG7TiGwc4q2Vv+hTHOk/h+Kk30NH5Oo6/dhZNu9uQkZSISJMBpdlpmJoYi1zS1NR4GHVqvvqJ0WF4bEkuDjySg+2r8/FkTRFmWxRYlm/Bh4f8kR01Isdl2O+Gu3K4llQEtiTzJlQ8pqbIncVq7JqEg3Zcu/k9b6D7yi0kbuyBiqAZuGq56P3xtzh45mt8fPkLnDz7No6eeAXPvfQqWtqegj0vEzMSo3BvVjLm35OFRYV5WFg0BdNTY5GTYkWyLQQbqpKw9+GpaFqagvX2EFRE+WFhhg6H1gYLCrdh4h/5novNnaqWFAk0BYHbkwme8u1yTazzXKrVnWnmDbDBmijZcZUDD1YYvXHOvvcxXr1wkY7PWTx7/CQOHTuOp491YP7cObBoVEgKC0VOXDTSw/SYNy0D1XNnoax4KuzUUNOqfOx5ZDp21BbgsTmxsJu8sKokFnXlVuGO24dP4g24JnhVBxKYrIAnk4T+PHlAnc89KdaeOL9PakEcz56/gfhHryCAwANJzIsa/4Lt+w9hf/txvPDKGRzuOIl9Rztw8J9PoHnvfqREWzE9Lgr2tHjkRJlp5ekYZSchJy0OmYkW1C/LxpPL07GlKgobK6JxX6IOizICsHEBvd7dx8zlDfx2xHBXZX1cjz/BMXFACZJ5gCQ2x9y5xnbi2g3xOMnjz5f78NJ7N9H40n+goe15bNm1B017DuBQRycOHjuJ/c+fQMszHci2L4JRa0CyWY8ksxHxJh0irUnIyM1HRrwZWQkWNK6cgQPbHsC2B9JQWxiKYpMCy/ON2LAgB8ka9+O8ATbGZPrWylABzQTbnCgENCdRTKKaUsqV28il3F+aj9k/Uzhy8YSEP3A89ewR7DtyGG3PHsW+9mNobT+BdW0nET1jFcYG0es6UINwtT9ijDpMsRphtGQge8l23Le4BuWFuXhi+VQ0LktFwzwzluXqUBLqRw3oUVMSiZmRgd9J+OIu+G6KvSKD+W8jMedx4oCcQTtyNiflsfuKUHe6GW9e/hM+u/Ylb+BA+7NoO3IEbYcPY8Puo8h7oBW+0bPgHjod3mGFUNEXV4JRhcwIPTItRqhi7Ihd0IK0pW3IrXwYNRX0ZVYZgeZVU7AkV4/peg+sudeGGrsNRRb/GxK+OEZn+NbSCnMYv20JggOcuywx92ti83xHHDGrK5tEsRrzXc88LbQe+j0e23kAyUvaoCmog3dkMbzDZ8A9pABaczqmxYZhVkok4jLt8LKWwUOfidCClQgt2Yispa1YXFlCOxCJCpsfKlONWFVoxIoiC8rTzP07IA/PB8MvyBCyZHhlU4Ik5/nBuXMtAfVP7cCugwdwz+J6+OWshS7/Iain1EKZOB+e4cXwj5iGyinJyM8vgTJjGbzMM+ATXQZ9wWqElW5EQE4Nkqu2oW5JCeyhHiinP7Bq7eGYnxKILIP3RQm7fwwfM0Lh85itx29rAmQxEGf33RoviB4nsJjBMhcVx+dkLduzTmjc3YrwKQQXVw1lwgIoUxcjIG0h/OIqOWxach6UkTOhiC6HJnclwmZvgXn244it3gFT0XpoCzdi1qxyzKIGii3+tAOhqErTIUHreVTCHjjuDptY6vNEnMAkgsRLovgJcibKfcn7rxHnWO6okxe0zMfDDU1QGLIwwT8Z7qbpUCYvRAA1oUyqhmdoIbwMedTMPAQXPART8QYYCdowYx2/Tpm4AH5Zq5GQUwa72Ruz6TW6usSCOYlqBLiNEl+jQ40xab5rGMhQ8mmMdUA66o1x/+U6JvO2PNxfUwc3dSbGK6xwV6cjIHkR/JMYXDUdmWL4xlQiMPMBBGU9iKDcFdTAowgurOPPg5s6G96xVYgpXI6yOB3upW/itbMTUJ6gxV0/93801zRFLQcjKQjaR3ImBsfjLRQ3sqbiuBzzUs489f5yjAvMwAS/GJKNjs1cKKwV8I2fD++IUniGiQ+vZ1gRFJGzoKJnQZl0P9wN+XALyICCGggrWI78kECUxSixtiIFKQbF0Mdn8LhDOy7Xa0NUD4E6IH22xMF7SwzBxwgslms+dA2rM7GcfYbFynVJwlj/FEzwjcFItyBM1k+Ft6UcCtt91MC9mKzJoaNEbyXjNHhRM4rIMtqZIoxnR844g3aoCrqsZZhmM6MqU4/lxVE37v7d7R4S4s+P4aNHKDxWh3dxwAYCb5Cccg5JsXeDjSTOOeSYtwnZ94djHB2hkeMDMCkoE17hZfC1zYOC4BiwwlrOG/AIKYQiqpw3OXKCFm6qTPhEVUIZX41pyYlYNTsd+kCPX/bvpsFjVKp3rQzmRVCKhhgO6lXPYtHl2LtenGOyNkXg0vHRqJvvjbvG+WMiNeBhLiVwOkrR8+hZWAwfAvQMLSbwadRABTVTSM1SA3T02HHzssylX7XTYNV6Df0Pjl862G6MLQxsZaAM0lmem6N5A5710XyOYl7f8Xv6M/Dl24Xel0fguQ2joTKlEmghHZ/Z1MB82oUFdJzoebDOxSRtPh2fEvhG3YfR7hEY42GBd0gpvb3sV0eNGpcpYfzPB2vkLvPE0klLQi4wcA78uM0hsWZD5NYIBt+vk7fj0qGRQlGBDR6mEjoydvpCK4NPbDV8bFW08jMxUTOFN8aOj+vkMIzxinxh2G13ekq3/vUHa4Y97K65vvXjK3Wdk1eFdbEmPDZFCU8/446vnxve88GB4V2H1w5v31Q5rL445Td21zt/43rbneNtIyfqasf5RHVM0hdcVFjKr3uZZ12foMr6y4TA5I67xgetGTb8Tpt0myGGi8t/Ak7LsB23YkLlAAAAAElFTkSuQmCC" sap2010:WorkflowViewState.IdRef="TargetApp_1" InformativeScreenshot="2d551d8323cfe624adf65f8d1f2ec6bb.jpg" Selector="&lt;html app='chrome.exe' title='Commercial Property For Sale | Crexi' /&gt;" Title="Commercial Property For Sale | Crexi" Url="https://www.crexi.com/" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

@@ -1,0 +1,996 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Crexi_Sale_Search_flow" this:Crexi_Sale_Search_flow.searchString="Arizona" this:Crexi_Sale_Search_flow.propertyTypes="Retail,Hospitality" this:Crexi_Sale_Search_flow.fromDate="1/05/2022" this:Crexi_Sale_Search_flow.toDate="1/13/2022" this:Crexi_Sale_Search_flow.crexiType="Sale" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="searchString" Type="InArgument(x:String)" />
+    <x:Property Name="propertyTypes" Type="InArgument(x:String)" />
+    <x:Property Name="fromDate" Type="InArgument(x:String)" />
+    <x:Property Name="toDate" Type="InArgument(x:String)" />
+    <x:Property Name="crexiType" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>676,13331</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Crexi_Sale_Search_flow_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="96">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Java.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Crexi_Sale_Search_flow" sap:VirtualizedContainerService.HintSize="1278,14743" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="submitButtonName" />
+      <Variable x:TypeArguments="x:String" Name="newSubmitButtonName" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="searchRetryCount" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="522,123" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="[searchString + &quot; - &quot; + propertyTypes + &quot;-&quot; + crexiType]" />
+    <If Condition="[crexiType.Equals(&quot;Crexi Sale&quot;)]" sap:VirtualizedContainerService.HintSize="522,617" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,239" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'chrome.exe'" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="InjectJsScript_5" ScriptCode="function(e){&#xD;&#xA;document.querySelectorAll('.infrared-search-tabs h3[data-cy=\'tab\']')[0].click();&#xD;&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bcab4c19-ffa2-45ba-9299-49cb4080faf7" InformativeScreenshot="6dc8b4a9872f1b16770cace928c9c766" Selector="&lt;html app='chrome.exe' title='Commercial Real Estate for Sale*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,239" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'chrome.exe'" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="InjectJsScript_6" ScriptCode="function(e){&#xD;&#xA;&#x9;document.querySelectorAll('.infrared-search-tabs h3[data-cy=\'tab\']')[1].click();&#xD;&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="41da4a1d-8fc5-4c3f-8d16-8695d0ef3553" InformativeScreenshot="6dc8b4a9872f1b16770cace928c9c766" Selector="&lt;html app='chrome.exe' title='Commercial Real Estate for Sale*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click 'DIV'" sap:VirtualizedContainerService.HintSize="522,139" sap2010:WorkflowViewState.IdRef="Click_25" KeyModifiers="None" MouseButton="BTN_LEFT">
+      <ui:Click.CursorPosition>
+        <ui:CursorPosition Position="Center">
+          <ui:CursorPosition.OffsetX>
+            <InArgument x:TypeArguments="x:Int32" />
+          </ui:CursorPosition.OffsetX>
+          <ui:CursorPosition.OffsetY>
+            <InArgument x:TypeArguments="x:Int32" />
+          </ui:CursorPosition.OffsetY>
+        </ui:CursorPosition>
+      </ui:Click.CursorPosition>
+      <ui:Click.Target>
+        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="7e332e43-61a1-4588-a140-6b5264c5b1cc" InformativeScreenshot="be07b4f0e03f4a5921da517ef37a7736" Selector="&lt;html app='chrome.exe' title='Commercial Real Estate for Sale &amp;amp; Lease | Crexi.com' /&gt;&lt;webctrl parentid='mat-mdc-dialog-0' tag='MAT-ICON' /&gt;" TimeoutMS="5000">
+          <ui:Target.WaitForReady>
+            <InArgument x:TypeArguments="ui:WaitForReady" />
+          </ui:Target.WaitForReady>
+        </ui:Target>
+      </ui:Click.Target>
+    </ui:Click>
+    <If Condition="[crexiType.Equals(&quot;Crexi Sale&quot;)]" sap:VirtualizedContainerService.HintSize="522,11385" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="520,5650" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InjectJsScript ScriptOutput="{x:Null}" DisplayName="Click Prop Type" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_19" InputParameter="[propertyTypes]" ScriptCode="function(e,inputParameter){&#xA;document.querySelector('crx-dropdown-form').firstChild.firstChild.firstChild.click();&#xA;&#x9;&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b8825999-e893-4b76-bbfd-e768d3f83c6a" InformativeScreenshot="9d11c46eef792c672a284a731386273e" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_16" />
+          <ui:InjectJsScript ScriptOutput="{x:Null}" DisplayName="Prop Type" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_2" InputParameter="[propertyTypes]" ScriptCode="function(e,inputParameter){&#xA;&#x9;&#x9;//inputParameter ='Retail[Convenience Store;Day Care/Nursery;Gas Station;Grocery Store],Hospitality,Mixed Use';&#xA;&#x9;var propertyTypeList = inputParameter.split(',');&#xA;&#x9;for(var i=0;i&lt;propertyTypeList.length;i++){&#xA;&#x9;&#x9;if(propertyTypeList[i].search('Retail')==0){&#xA;&#x9;&#x9;&#x9;//Retail&#xA;&#x9;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[0].click();&#xA;&#x9;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[0];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i]=='Multifamily'){&#xA;&#x9;&#x9;//Multifamily&#xA;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[1].click();&#xA;&#x9;&#x9;&#xA;&#x9;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[1];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i]=='Office'){&#xA;&#x9;&#x9;&#x9;//Office&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[2].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[2];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i]=='Industrial'){&#xA;&#x9;&#x9;&#x9;//Industrial&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[3].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[3];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i]=='Hospitality'){&#xA;&#x9;&#x9;&#x9;//Hospitality&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[4].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[4];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i]=='Mixed Use'){&#xA;&#x9;&#x9;&#x9;//Mixed Use&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[5].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[5];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i]=='Land'){&#xA;&#x9;&#x9;&#x9;//Land&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[6].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[6];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i]=='Special Purpose'){&#xA;&#x9;&#x9;&#x9;//Special Purpose&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[7].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[7];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label')[j].previousElementSibling.querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;&#xA;&#x9;&#xA;&#x9;}&#xA;&#x9;&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b8825999-e893-4b76-bbfd-e768d3f83c6a" InformativeScreenshot="9d11c46eef792c672a284a731386273e" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'INPUT'" sap:VirtualizedContainerService.HintSize="486,139" sap2010:WorkflowViewState.IdRef="Click_17" KeyModifiers="None">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.MouseButton>
+              <InArgument x:TypeArguments="ui:MouseButton">
+                <Literal x:TypeArguments="ui:MouseButton" sap2010:WorkflowViewState.IdRef="Literal`1_1">
+                  <Literal.Result>
+                    <OutArgument x:TypeArguments="ui:MouseButton" />
+                  </Literal.Result>
+                </Literal>
+              </InArgument>
+            </ui:Click.MouseButton>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b3a7bdf1-e054-44ad-bd7f-8645e3a377bb" InformativeScreenshot="60d286c65932da0cb3deb410e15132e3" Selector="&lt;html app='chrome.exe' title='*Crexi.com*' /&gt;&lt;webctrl name='search_term_string' tag='INPUT' /&gt;">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="City" EmptyField="False" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="TypeInto_1" SendWindowMessages="False" SimulateType="False" Text="[searchString+ &quot;[k(enter)]&quot;]">
+            <ui:TypeInto.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c6acfe69-55e1-4421-901d-8c1690e1fdb7" InformativeScreenshot="6de30336b79f5eb1e109be3a98a24719" Selector="&lt;html app='chrome.exe' title='Commercial Real Estate for Sale*' /&gt;&lt;webctrl idx='1' name='search_term_string' tag='INPUT' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:TypeInto.Target>
+          </ui:TypeInto>
+          <ui:ClickImage DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click Image 'chrome.exe  Freelancer'" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="ClickImage_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False">
+            <ui:ClickImage.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:ClickImage.CursorPosition>
+            <ui:ClickImage.Image>
+              <ui:ImageTarget Image="{x:Null}" Accuracy="0.8" Profile="Basic" TargetImageBase64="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" />
+            </ui:ClickImage.Image>
+            <ui:ClickImage.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="23d30cd2-a421-4986-8346-5817b3d3cdd8" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
+            </ui:ClickImage.Target>
+          </ui:ClickImage>
+          <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" ContinueOnError="True" DisplayName="Send Hotkey 'NGB-MODAL-WINDOW'" EmptyField="False" sap:VirtualizedContainerService.HintSize="486,187" sap2010:WorkflowViewState.IdRef="SendHotkey_1" Key="esc" KeyModifiers="None" SendWindowMessages="False" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="90074b22-328a-4c82-82d9-b1ebc3d7a538" InformativeScreenshot="b1a32dc32d5477f0cb2d8e342fb5dc83" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl tag='NGB-MODAL-WINDOW' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script" sap:VirtualizedContainerService.HintSize="486,168" sap2010:WorkflowViewState.IdRef="InjectJsScript_18" ScriptCode="function(e){&#xA;try{&#xA;&#x9;document.querySelector('.cui-modal-close').click();&#xA;&#x9;}catch(excp){&#xA;&#x9;}&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e8635b7e-80ea-4b2a-a6a5-11b11bd2968a" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div' isleaf='1' tag='DIV' /&gt;">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="CrexiWaitForElement.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="486,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="CrexiWaitForElement.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'DIV'" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_3" ScriptCode="function(e){&#xA;&#x9;document.querySelector('.fal.fa-exchange').click();&#xA;&#x9;//document.querySelector('.sort.ng-star-inserted').querySelectorAll('.option.ng-star-inserted')[0].click();&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="055622e0-853a-485b-bff4-5410e3e662d7" InformativeScreenshot="04540d372e028dd344e6c68f3b709fe0" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_4" />
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'DIV'" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_4" ScriptCode="function(e){&#xA;&#x9;&#xA;&#x9;document.querySelector('.sort').querySelectorAll('.option')[1].click();&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e6729f7b-d15b-46f7-bba9-b0fa74643023" InformativeScreenshot="04540d372e028dd344e6c68f3b709fe0" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_5" />
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Click all filer" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_20" ScriptCode="function(e){&#xA;&#x9;&#xA;&#x9;document.querySelector('.button-filter').click();&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e6729f7b-d15b-46f7-bba9-b0fa74643023" InformativeScreenshot="04540d372e028dd344e6c68f3b709fe0" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_6" />
+          <Assign sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[submitButtonName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["Show Listings"]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <While sap:VirtualizedContainerService.HintSize="486,348" sap2010:WorkflowViewState.IdRef="While_2" Condition="[submitButtonName.Equals(&quot;Show Spaces&quot;)]">
+            <ui:InjectJsScript InputParameter="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'chrome.exe'" sap:VirtualizedContainerService.HintSize="438,156" sap2010:WorkflowViewState.IdRef="InjectJsScript_13" ScriptCode="function(e){&#xA;&#x9;return document.querySelector('.button-submit').innerText;&#xA;}">
+              <ui:InjectJsScript.ScriptOutput>
+                <OutArgument x:TypeArguments="x:String">[submitButtonName]</OutArgument>
+              </ui:InjectJsScript.ScriptOutput>
+              <ui:InjectJsScript.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="abe2bf47-14bf-470f-9f66-b04b8964699a" InformativeScreenshot="5dab7e1d8b66daa0ff2b865bc2ac64b5" Selector="&lt;html app='chrome.exe' url='https://www.crexi.com/properties?*' /&gt;" WaitForReady="INTERACTIVE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
+              </ui:InjectJsScript.Target>
+            </ui:InjectJsScript>
+          </While>
+          <Assign sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[newSubmitButtonName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[submitButtonName]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="False" DisplayName="Inject Js Script Click custom period" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_21" ScriptCode="function(e){&#xA;&#x9;const btn = [...document.querySelectorAll('button.button-toggle')]&#xA;  .find(btn =&gt; btn.textContent.trim() === 'Custom Time Period');&#xA;&#xA;if (btn) {  btn.focus();&#xA;  btn.click();&#xA; // alert(' Clicked: Custom Time Period');&#xA;} else {&#xA;  alert(' Button not found — may not be rendered yet');&#xA;}&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bcab4c19-ffa2-45ba-9299-49cb4080faf7" InformativeScreenshot="6dc8b4a9872f1b16770cace928c9c766" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl class='search-filter-drawer-content-column' tag='DIV' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_28" />
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,301" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,190" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Custome Period" sap:VirtualizedContainerService.HintSize="416,130" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                  <ui:Click.CursorPosition>
+                    <ui:CursorPosition Position="Center">
+                      <ui:CursorPosition.OffsetX>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetX>
+                      <ui:CursorPosition.OffsetY>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:CursorPosition.OffsetY>
+                    </ui:CursorPosition>
+                  </ui:Click.CursorPosition>
+                  <ui:Click.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="250746a9-8a0a-42df-89c7-e5452bef0386" InformativeScreenshot="0820b02c3e7bf5ac36b08d86facf391c" Selector="&lt;html app='chrome.exe' title='*Crexi.com' /&gt;&lt;webctrl class='button-toggle' parentname='listing-timeline-filter-period' tag='BUTTON' /&gt;" WaitForReady="INTERACTIVE">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                    </ui:Target>
+                  </ui:Click.Target>
+                </ui:Click>
+              </Sequence>
+            </ui:CommentOut.Body>
+          </ui:CommentOut>
+          <Delay sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_21">
+            <InArgument x:TypeArguments="x:TimeSpan">
+              <Literal x:TypeArguments="x:TimeSpan" sap2010:WorkflowViewState.IdRef="Literal`1_1" Value="00:00:02">
+                <Literal.Result>
+                  <OutArgument x:TypeArguments="x:TimeSpan" />
+                </Literal.Result>
+              </Literal>
+            </InArgument>
+          </Delay>
+          <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="486,167" sap2010:WorkflowViewState.IdRef="SendHotkey_10" Key="tab" KeyModifiers="None" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="c22dc3b5-a653-4f3e-adc8-85c185a17d77">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="486,167" sap2010:WorkflowViewState.IdRef="SendHotkey_16" Key="del" KeyModifiers="None" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="c22dc3b5-a653-4f3e-adc8-85c185a17d77">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:TypeInto DelayBefore="{x:Null}" DelayMS="{x:Null}" Activate="False" AlterIfDisabled="False" ClickBeforeTyping="False" DelayBetweenKeys="100" DisplayName="From date" EmptyField="True" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="TypeInto_8" SendWindowMessages="False" SimulateType="False" Text="[fromDate]">
+            <ui:TypeInto.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="534bd149-c0a8-4d49-a02f-39fc03b5e8a1" InformativeScreenshot="762732a6ef77a676cbfe6d293df37e21" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl name='dateMin' tag='INPUT' type='text' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:TypeInto.Target>
+          </ui:TypeInto>
+          <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="486,167" sap2010:WorkflowViewState.IdRef="SendHotkey_17" Key="tab" KeyModifiers="None" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="c22dc3b5-a653-4f3e-adc8-85c185a17d77">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="486,167" sap2010:WorkflowViewState.IdRef="SendHotkey_18" Key="del" KeyModifiers="None" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="c22dc3b5-a653-4f3e-adc8-85c185a17d77">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:TypeInto DelayBefore="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DelayBetweenKeys="100" DisplayName="To Date" EmptyField="True" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="TypeInto_3" SendWindowMessages="False" SimulateType="False" Text="[toDate]">
+            <ui:TypeInto.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ef2a70a9-0d8b-4fa9-9a4d-a1c6b3adad7b" InformativeScreenshot="d7b568d72187e2f272363f45ff1c0824" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl name='dateMax' tag='INPUT' type='text' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:TypeInto.Target>
+          </ui:TypeInto>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="False" DisplayName="Inject Js Script Click custom period" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_24" ScriptCode="function(e){&#xA;&#x9;const btn = [...document.querySelectorAll('button.button-toggle')]&#xA;  .find(btn =&gt; btn.textContent.trim() === 'Custom Time Period');&#xA;&#xA;if (btn) {  btn.focus();&#xA;  btn.click();&#xA; // alert(' Clicked: Custom Time Period');&#xA;} else {&#xA;  alert(' Button not found — may not be rendered yet');&#xA;}&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bcab4c19-ffa2-45ba-9299-49cb4080faf7" InformativeScreenshot="6dc8b4a9872f1b16770cace928c9c766" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl class='search-filter-drawer-content-column' tag='DIV' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <ui:InjectJsScript InputParameter="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'chrome.exe'" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_23" ScriptCode="function(e){&#xA;&#x9;return document.querySelector('.button-submit').innerText;&#xA;}">
+            <ui:InjectJsScript.ScriptOutput>
+              <OutArgument x:TypeArguments="x:String">[submitButtonName]</OutArgument>
+            </ui:InjectJsScript.ScriptOutput>
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="abe2bf47-14bf-470f-9f66-b04b8964699a" InformativeScreenshot="5dab7e1d8b66daa0ff2b865bc2ac64b5" Selector="&lt;html app='chrome.exe' url='https://www.crexi.com/properties?*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <Assign sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[newSubmitButtonName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[submitButtonName]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,114" sap2010:WorkflowViewState.IdRef="Delay_11" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="520,5596" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,350" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,239" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" DisplayName="Inject Js Script 'DIV'" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="InjectJsScript_16" ScriptCode="function(e){&#xA;&#x9;document.querySelectorAll('crx-property-type-dropdown-new crx-dropdown-button')[1].querySelector('.multi').click();&#xA;}">
+                  <ui:InjectJsScript.Target>
+                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bf38e2ec-1019-44e4-80bf-12e7e4c9ba4b" InformativeScreenshot="ea7337769e7967ac051d8f22b94c85cf" Selector="&lt;html app='chrome.exe' url='https://www.crexi.com*' /&gt;" WaitForReady="INTERACTIVE">
+                      <ui:Target.TimeoutMS>
+                        <InArgument x:TypeArguments="x:Int32" />
+                      </ui:Target.TimeoutMS>
+                    </ui:Target>
+                  </ui:InjectJsScript.Target>
+                </ui:InjectJsScript>
+              </Sequence>
+            </ui:CommentOut.Body>
+          </ui:CommentOut>
+          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'DIV'" sap:VirtualizedContainerService.HintSize="486,139" sap2010:WorkflowViewState.IdRef="Click_14" KeyModifiers="None" MouseButton="BTN_LEFT">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="62ecb168-020a-4041-a290-93295767fb7f" InformativeScreenshot="cb995c6c94e6a072a8520ec50d550c10" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl tag='crx-sales-property-type-dropdown' /&gt;">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_17" />
+          <ui:InjectJsScript ScriptOutput="{x:Null}" DisplayName="Prop Type" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_14" InputParameter="[propertyTypes]" ScriptCode="function(e,inputParameter){&#xA;&#x9;//inputParameter='Retail,Restaurant,Special Purpose';&#xA;&#x9;var propertyTypeList = inputParameter.split(',');&#xA;&#x9;for(var i=0;i&lt;propertyTypeList.length;i++){&#xA;&#x9;&#x9;if(propertyTypeList[i].search('Retail')==0){&#xA;&#x9;&#x9;&#x9;//Retail&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[0].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[0];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i].search('Restaurant')==0){&#xA;&#x9;&#x9;//Restaurant&#xA;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[4].click()&#xA;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[4];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i].search('Office')==0){&#xA;&#x9;&#x9;&#x9;//Office&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[1].click()&#xA;&#x9;&#x9;&#x9;&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[1];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i].search('Industrial')==0){&#xA;&#x9;&#x9;&#x9;//Industrial&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[2].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[2];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#xA;&#x9;&#x9;if(propertyTypeList[i].search('Land')==0){&#xA;&#x9;&#x9;&#x9;//Land&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[3].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[3];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;if(propertyTypeList[i].search('Special Purpose')==0){&#xA;&#x9;&#x9;&#x9;//Special Purpose&#xA;&#x9;&#x9;&#x9;document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[5].click()&#xA;&#x9;&#x9;&#x9;var newObj = document.querySelector('crx-sales-property-type-filter').querySelectorAll('.crxe-clickable-parent-section')[5];&#xA;&#x9;&#x9;&#x9;&#x9;if(propertyTypeList[i].split('[').length&gt;1){&#xA;&#x9;&#x9;&#x9;&#x9;newObj.click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;var subItemList = propertyTypeList[i].split('[')[1].replace(']','');&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;for(var j=0;j&lt;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']').length;j++){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;if(subItemList.search(newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].innerText)!=-1){&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}else{&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;newObj.parentElement.parentElement.querySelectorAll('label[class=\'ng-star-inserted\']')[j].querySelector('input').click();&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;&#x9;&#x9;}&#xA;&#x9;&#x9;}&#xA;&#x9;&#x9;&#xA;&#x9;&#xA;&#x9;}&#xA;&#x9;&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="eb37321b-e39a-4e8e-9d0e-a654a325f365" InformativeScreenshot="9d11c46eef792c672a284a731386273e" Selector="&lt;html app='chrome.exe' url='https://www.crexi.com*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="486,167" sap2010:WorkflowViewState.IdRef="SendHotkey_4" Key="esc" KeyModifiers="None" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="6c9887d9-6e82-4af6-abef-2c575ada99f3">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click 'INPUT'" sap:VirtualizedContainerService.HintSize="486,139" sap2010:WorkflowViewState.IdRef="Click_15" KeyModifiers="None" MouseButton="BTN_LEFT">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="c03742af-86b6-47f7-ad7d-36d2d22c5126" InformativeScreenshot="86eed91a001eab93850454efea834b47" Selector="&lt;html app='chrome.exe' title='*Crexi.com' /&gt;&lt;webctrl name='search_term_string' tag='INPUT' /&gt;">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="True" DisplayName="Type Into 'INPUT'" EmptyField="False" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="TypeInto_4" SendWindowMessages="False" SimulateType="False" Text="[searchString+ &quot;[k(enter)]&quot;]">
+            <ui:TypeInto.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a0fb6d0c-cbbf-45d7-a430-0b0f1ed7bb50" InformativeScreenshot="0948a14ef3b6394671662616661e0c5e" Selector="&lt;html app='chrome.exe' title='*Crexi.com' /&gt;&lt;webctrl itemprop='query-input' name='search_term_string' tag='INPUT' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:TypeInto.Target>
+          </ui:TypeInto>
+          <ui:ClickImage DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click Image 'chrome.exe  Freelancer'" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="ClickImage_5" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False">
+            <ui:ClickImage.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:ClickImage.CursorPosition>
+            <ui:ClickImage.Image>
+              <ui:ImageTarget Image="{x:Null}" Accuracy="0.8" Profile="Basic" TargetImageBase64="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" />
+            </ui:ClickImage.Image>
+            <ui:ClickImage.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2249984e-9525-492e-b421-351aa5566c8f" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" TimeoutMS="3000" WaitForReady="INTERACTIVE" />
+            </ui:ClickImage.Target>
+          </ui:ClickImage>
+          <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" ContinueOnError="True" DisplayName="Send Hotkey 'NGB-MODAL-WINDOW'" EmptyField="False" sap:VirtualizedContainerService.HintSize="486,187" sap2010:WorkflowViewState.IdRef="SendHotkey_3" Key="esc" KeyModifiers="None" SendWindowMessages="False" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="45db4509-8aa3-44ae-871c-326cc481a116" InformativeScreenshot="a392055c8d5be6a2a232f842b2c5cf59" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl tag='NGB-MODAL-WINDOW' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script" sap:VirtualizedContainerService.HintSize="486,168" sap2010:WorkflowViewState.IdRef="InjectJsScript_17" ScriptCode="function(e){&#xA;&#x9;try{&#xA;&#x9;document.querySelector('.cui-modal-close').click();&#xA;&#x9;}catch(excp){&#xA;&#x9;}&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e8635b7e-80ea-4b2a-a6a5-11b11bd2968a" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl css-selector='body&amp;gt;div&amp;gt;div' isleaf='1' tag='DIV' /&gt;">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="CrexiWaitForElement.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="486,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="CrexiWaitForElement.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <scg:Dictionary x:TypeArguments="x:String, Argument" />
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'DIV'" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_7" ScriptCode="function(e){&#xA;&#x9;document.querySelector('.fal.fa-exchange').click()&#xA;&#x9;//document.querySelector('.sort.ng-star-inserted').querySelectorAll('.option.ng-star-inserted')[0].click();&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e9a71a08-b40e-4ef2-81ff-5e40f8310c9d" InformativeScreenshot="04540d372e028dd344e6c68f3b709fe0" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_9" />
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'DIV'" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_8" ScriptCode="function(e){&#xA;&#x9;//document.querySelector('.fal.fa-exchange').click();&#xA;&#x9;document.querySelector('.sort').querySelectorAll('.option')[1].click();&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="96da0a96-c1ea-499b-ad09-9a6f9483949a" InformativeScreenshot="04540d372e028dd344e6c68f3b709fe0" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_7" />
+          <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="All Filters" sap:VirtualizedContainerService.HintSize="486,139" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4e3fed12-feb1-45c7-b8e9-5dd95ae2b7a9" InformativeScreenshot="4bf893adcf39845a64d2a5a005e84f46" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl class='*button-filter*' tag='BUTTON' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_8" />
+          <Assign sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[submitButtonName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">Show Spaces</InArgument>
+            </Assign.Value>
+          </Assign>
+          <While sap:VirtualizedContainerService.HintSize="486,348" sap2010:WorkflowViewState.IdRef="While_3" Condition="[submitButtonName.Equals(&quot;Show Spaces&quot;)]">
+            <ui:InjectJsScript InputParameter="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'chrome.exe'" sap:VirtualizedContainerService.HintSize="438,156" sap2010:WorkflowViewState.IdRef="InjectJsScript_11" ScriptCode="function(e){&#xA;&#x9;return document.querySelector('.button-submit').innerText;&#xA;}">
+              <ui:InjectJsScript.ScriptOutput>
+                <OutArgument x:TypeArguments="x:String">[submitButtonName]</OutArgument>
+              </ui:InjectJsScript.ScriptOutput>
+              <ui:InjectJsScript.Target>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bb6b8248-3328-4493-b735-359a09e89e62" InformativeScreenshot="5dab7e1d8b66daa0ff2b865bc2ac64b5" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+                  <ui:Target.TimeoutMS>
+                    <InArgument x:TypeArguments="x:Int32" />
+                  </ui:Target.TimeoutMS>
+                </ui:Target>
+              </ui:InjectJsScript.Target>
+            </ui:InjectJsScript>
+          </While>
+          <Assign sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[newSubmitButtonName]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[submitButtonName]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Custome Period" sap:VirtualizedContainerService.HintSize="486,139" sap2010:WorkflowViewState.IdRef="Click_7" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b3fad85c-e3b9-4db1-be12-d705c06b8dcd" InformativeScreenshot="9cab71094374aad9823733bbff31bb37" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl aaname='Custom Time Period' tag='BUTTON' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click From Date" sap:VirtualizedContainerService.HintSize="486,119" sap2010:WorkflowViewState.IdRef="Click_24" KeyModifiers="None" MouseButton="BTN_LEFT">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e5f6d089-9f98-4bba-9875-2d071abb210c" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl name='dateMin' tag='INPUT' /&gt;">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_26" />
+          <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="486,167" sap2010:WorkflowViewState.IdRef="SendHotkey_15" Key="enter" KeyModifiers="None" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="9a10893a-e6cf-4598-8c18-ccdf8e850ba2">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:TypeInto DelayBefore="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DelayBetweenKeys="100" DisplayName="From date" EmptyField="True" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="TypeInto_9" SendWindowMessages="False" SimulateType="False" Text="[fromDate]">
+            <ui:TypeInto.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6ba5a3a1-c53c-4f61-b18e-4f69fc76ac5c" InformativeScreenshot="762732a6ef77a676cbfe6d293df37e21" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl name='dateMin' tag='INPUT' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:TypeInto.Target>
+          </ui:TypeInto>
+          <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_27" />
+          <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click To Date" sap:VirtualizedContainerService.HintSize="486,119" sap2010:WorkflowViewState.IdRef="Click_22" KeyModifiers="None" MouseButton="BTN_LEFT">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d8aa3683-3d15-48e1-b181-98842eaaa37b" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl name='dateMax' tag='INPUT' /&gt;">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_23" />
+          <ui:SendHotkey ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Send Hotkey" sap:VirtualizedContainerService.HintSize="486,167" sap2010:WorkflowViewState.IdRef="SendHotkey_13" Key="enter" KeyModifiers="None" SpecialKey="True">
+            <ui:SendHotkey.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="0287e232-a50d-4993-8c52-04f012dd1d0e">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+                <ui:Target.WaitForReady>
+                  <InArgument x:TypeArguments="ui:WaitForReady" />
+                </ui:Target.WaitForReady>
+              </ui:Target>
+            </ui:SendHotkey.Target>
+          </ui:SendHotkey>
+          <ui:TypeInto DelayBefore="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DelayBetweenKeys="100" DisplayName="To Date" EmptyField="True" sap:VirtualizedContainerService.HintSize="486,188" sap2010:WorkflowViewState.IdRef="TypeInto_6" SendWindowMessages="False" SimulateType="False" Text="[toDate]">
+            <ui:TypeInto.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="431141f2-973b-4f64-8911-ce9a36570245" InformativeScreenshot="f72aec9ba14659d7501ce75e69708cd0" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl name='dateMax' tag='INPUT' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:TypeInto.Target>
+          </ui:TypeInto>
+          <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_14" />
+          <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Custome Period" sap:VirtualizedContainerService.HintSize="486,139" sap2010:WorkflowViewState.IdRef="Click_9" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="dce7c1ae-b013-48d6-9cff-3fc5d1ab517b" InformativeScreenshot="9cab71094374aad9823733bbff31bb37" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl aaname='Custom Time Period' tag='BUTTON' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+          <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="486,123" sap2010:WorkflowViewState.IdRef="Delay_29" />
+          <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Custome Period" sap:VirtualizedContainerService.HintSize="486,130" sap2010:WorkflowViewState.IdRef="Click_26" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+            <ui:Click.CursorPosition>
+              <ui:CursorPosition Position="Center">
+                <ui:CursorPosition.OffsetX>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetX>
+                <ui:CursorPosition.OffsetY>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:CursorPosition.OffsetY>
+              </ui:CursorPosition>
+            </ui:Click.CursorPosition>
+            <ui:Click.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="dce7c1ae-b013-48d6-9cff-3fc5d1ab517b" InformativeScreenshot="9cab71094374aad9823733bbff31bb37" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl aaname='Custom Time Period' tag='BUTTON' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:Click.Target>
+          </ui:Click>
+        </Sequence>
+      </If.Else>
+    </If>
+    <While sap:VirtualizedContainerService.HintSize="522,854" sap2010:WorkflowViewState.IdRef="While_1" Condition="[newSubmitButtonName.Equals(submitButtonName) And searchRetryCount &lt; 20]">
+      <Sequence sap:VirtualizedContainerService.HintSize="450,660" sap2010:WorkflowViewState.IdRef="Sequence_8">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="Delay_15" />
+        <ui:InjectJsScript InputParameter="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'chrome.exe'" sap:VirtualizedContainerService.HintSize="416,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_12" ScriptCode="function(e){&#xA;&#x9;return document.querySelector('.button-submit').innerText;&#xA;}">
+          <ui:InjectJsScript.ScriptOutput>
+            <OutArgument x:TypeArguments="x:String">[newSubmitButtonName]</OutArgument>
+          </ui:InjectJsScript.ScriptOutput>
+          <ui:InjectJsScript.Target>
+            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="471965e2-62cb-4256-b182-7fbf178d6f2e" InformativeScreenshot="ce7de7ce9743fc4033a1473a1344efb0" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+              <ui:Target.TimeoutMS>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:Target.TimeoutMS>
+            </ui:Target>
+          </ui:InjectJsScript.Target>
+        </ui:InjectJsScript>
+        <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="WriteLine_3" Text="[&quot;Submit Button - &quot; + newSubmitButtonName + &quot;-&quot; + submitButtonName]" />
+        <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_6">
+          <Assign.To>
+            <OutArgument x:TypeArguments="x:Int32">[searchRetryCount]</OutArgument>
+          </Assign.To>
+          <Assign.Value>
+            <InArgument x:TypeArguments="x:Int32">[searchRetryCount + 1]</InArgument>
+          </Assign.Value>
+        </Assign>
+      </Sequence>
+    </While>
+    <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="522,123" sap2010:WorkflowViewState.IdRef="Delay_2" />
+    <If Condition="[crexiType.Equals(&quot;Crexi Sale&quot;)]" sap:VirtualizedContainerService.HintSize="522,617" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,239" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="False" DisplayName="clcik show button" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="InjectJsScript_26" ScriptCode="function(e){&#xA;&#x9;document.querySelector('.cui-button-primary.button-submit').click();&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bcab4c19-ffa2-45ba-9299-49cb4080faf7" InformativeScreenshot="6dc8b4a9872f1b16770cace928c9c766" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl class='search-filter-drawer-content-column' idx='2' parentname='filtersForm' tag='DIV' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,239" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="False" DisplayName="clcik show button" sap:VirtualizedContainerService.HintSize="416,179" sap2010:WorkflowViewState.IdRef="InjectJsScript_27" ScriptCode="function(e){&#xA;&#x9;document.querySelector('.search-filter-drawer-footer-right &gt; a').click();&#xA;}">
+            <ui:InjectJsScript.Target>
+              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="bcab4c19-ffa2-45ba-9299-49cb4080faf7" InformativeScreenshot="6dc8b4a9872f1b16770cace928c9c766" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;&lt;webctrl data-cy='applyFilters' tag='A' /&gt;" WaitForReady="INTERACTIVE">
+                <ui:Target.TimeoutMS>
+                  <InArgument x:TypeArguments="x:Int32" />
+                </ui:Target.TimeoutMS>
+              </ui:Target>
+            </ui:InjectJsScript.Target>
+          </ui:InjectJsScript>
+        </Sequence>
+      </If.Else>
+    </If>
+    <DoWhile DisplayName="Do While" sap:VirtualizedContainerService.HintSize="522,683" sap2010:WorkflowViewState.IdRef="DoWhile_1">
+      <DoWhile.Variables>
+        <Variable x:TypeArguments="x:String" Default="1" Name="animationCount" />
+      </DoWhile.Variables>
+      <DoWhile.Condition>[Not animationCount.Equals("0")]</DoWhile.Condition>
+      <Sequence sap:VirtualizedContainerService.HintSize="450,485" sap2010:WorkflowViewState.IdRef="Sequence_7">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <Delay Duration="00:00:02" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="Delay_10" />
+        <ui:InjectJsScript InputParameter="{x:Null}" ContinueOnError="True" DisplayName="Inject Js Script 'chrome.exe'" sap:VirtualizedContainerService.HintSize="416,188" sap2010:WorkflowViewState.IdRef="InjectJsScript_9" ScriptCode="function(e){&#xA;console.log(document.querySelectorAll('crx-spinner-loading-animation').length);&#xA;var length = document.querySelectorAll('crx-spinner-loading-animation').length.toString();&#xA;return length;&#xA;}">
+          <ui:InjectJsScript.ScriptOutput>
+            <OutArgument x:TypeArguments="x:String">[animationCount]</OutArgument>
+          </ui:InjectJsScript.ScriptOutput>
+          <ui:InjectJsScript.Target>
+            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3cf0c86d-aed9-4da3-9e2b-a8bd3cb45d80" InformativeScreenshot="891c65ec04c6dbb897ff101982dec401" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+              <ui:Target.TimeoutMS>
+                <InArgument x:TypeArguments="x:Int32" />
+              </ui:Target.TimeoutMS>
+            </ui:Target>
+          </ui:InjectJsScript.Target>
+        </ui:InjectJsScript>
+        <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_2" Text="[animationCount]" />
+      </Sequence>
+    </DoWhile>
+    <ui:ClickImage DelayBefore="{x:Null}" DelayMS="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="True" DisplayName="Click Image 'chrome.exe Search'" sap:VirtualizedContainerService.HintSize="522,179" sap2010:WorkflowViewState.IdRef="ClickImage_2" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False">
+      <ui:ClickImage.CursorPosition>
+        <ui:CursorPosition Position="Center">
+          <ui:CursorPosition.OffsetX>
+            <InArgument x:TypeArguments="x:Int32" />
+          </ui:CursorPosition.OffsetX>
+          <ui:CursorPosition.OffsetY>
+            <InArgument x:TypeArguments="x:Int32" />
+          </ui:CursorPosition.OffsetY>
+        </ui:CursorPosition>
+      </ui:ClickImage.CursorPosition>
+      <ui:ClickImage.Image>
+        <ui:ImageTarget Image="{x:Null}" Accuracy="0.8" Profile="Basic" TargetImageBase64="iVBORw0KGgoAAAANSUhEUgAAAE4AAAAoCAYAAABQB8xaAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALBSURBVGhD7Za/S3pRFMC//4p7i5OLS4SLtAgODlGiIKLQLOpkmJuINNRgigTi5A9oSAeFiAhCGnJ0sVBJTBF/IKknzkHD4mt8O+/5Hb7f84ELvnvPPe/dj+/c+36BwELEMRFxTEQcExHHRMQxEXFMRBwTEcdExDERcUxEHBMRx0TEMRFxTFQRF41GQaPRfGq7u7sQj8dhPB4vojZDrVYDo9FIz/A3UVXcxcUF3N7eQrFYBLvdTn3n5+cwn88XkerzVdz9/T3dN5vN0vWmUFUcPvSSer0OJpMJXC4X9Pv9Ra/6/HPiOp0O7O3twcHBAby+vkKj0YCjoyPQ6/XUvF4v9SFYzljWOzs7lMdisUAul6N+FLCaG/t8Pt9H3lVxy9hlw7hut7s2txI2Im42m0Emk4GtrS2ShYIcDgfYbDaoVqvUnE4n9bXbbUin06DT6eDy8hJarRbN9Xg80Ov1fiTu+fmZtguMj0QidJ9UKrU2txI2djhgM5vNtDBcPD78w8PDYgbA4+MjbG9v01gsFiPJJycn8PT0BNPpdBEFPxKHYBzG4zzku9xKUP1wyOfzYDAY6HDAcl0d/13DscFgAKenpx/lpNVq6Y0ZDoeKxX2XWwmqlyr+o2dnZ3SNZYInKi7i6xu3Cs55e3ujWJSBC8X5eDp/FTcajajU/lTcd7mVsJE97uXlhfYzXBAuDEsEy3Z/fx/u7u6g2WySVNz/8I3A3263mz5lcB9KJBJUXjc3N3B9fU25Dw8PoVwuw/HxMY2tE1epVGjc7/fD1dUVJJPJtbmVsBFxSKFQoAcMBoMwmUw+narYb7VaoVQq0RuBYpdjmAc/Y7DkcQxLKhQKUYnheDgcJhHrxGF8IBCgPPjnoch1uZWgirj/ERHHRMQxEXFMRBwTEcdExDERcUxEHBMRx0TEMRFxTEQcExHHRMSxAHgH8Hrl78vCTK4AAAAASUVORK5CYII=" />
+      </ui:ClickImage.Image>
+      <ui:ClickImage.Target>
+        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f5409044-1cfe-4098-b603-6d6a7669e8e4" Selector="&lt;html app='chrome.exe' title='*Crexi*' /&gt;" WaitForReady="INTERACTIVE">
+          <ui:Target.TimeoutMS>
+            <InArgument x:TypeArguments="x:Int32" />
+          </ui:Target.TimeoutMS>
+        </ui:Target>
+      </ui:ClickImage.Target>
+    </ui:ClickImage>
+  </Sequence>
+</Activity>

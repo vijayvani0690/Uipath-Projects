@@ -1,0 +1,662 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process_Sub_Page" this:Process_Sub_Page.isArticle="N" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="item" Type="InArgument(x:Object)" />
+    <x:Property Name="maximumDownloads" Type="InOutArgument(x:Int32)" />
+    <x:Property Name="address" Type="InArgument(x:String)" />
+    <x:Property Name="propertyType" Type="InArgument(x:String)" />
+    <x:Property Name="fileName" Type="InOutArgument(x:String)" />
+    <x:Property Name="city" Type="InArgument(x:String)" />
+    <x:Property Name="autoDownload" Type="InOutArgument(x:Boolean)" />
+    <x:Property Name="pdfFound" Type="InOutArgument(x:Boolean)" />
+    <x:Property Name="alreadyFound" Type="InOutArgument(x:Boolean)" />
+    <x:Property Name="subFinalDestinationUrl" Type="InOutArgument(x:String)" />
+    <x:Property Name="browser" Type="OutArgument(ui:Browser)" />
+    <x:Property Name="websiteName" Type="InArgument(x:String)" />
+    <x:Property Name="fileDate" Type="InArgument(x:String)" />
+    <x:Property Name="subIds" Type="InOutArgument(x:Int32)" />
+    <x:Property Name="genericEmailFormat" Type="InArgument(x:String)" />
+    <x:Property Name="emailNumber" Type="InArgument(x:Int32)" />
+    <x:Property Name="webPageFiller" Type="InArgument(x:String)" />
+    <x:Property Name="destinationFolder" Type="InArgument(x:String)" />
+    <x:Property Name="alreadySavedLinks" Type="InOutArgument(scg:List(x:String))" />
+    <x:Property Name="baseFolder" Type="InArgument(x:String)" />
+    <x:Property Name="isArticle" Type="InArgument(x:String)" />
+    <x:Property Name="savedApdf" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1224,8491</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Process_Sub_Page_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.CSV</x:String>
+      <x:String>UiPath.CSV.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>UiPath.Mail.IMAP.Activities</x:String>
+      <x:String>UiPath.Mail.Outlook.Activities</x:String>
+      <x:String>UiPath.Mail.POP3.Activities</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+      <x:String>UiPath.Orchestrator.Client</x:String>
+      <x:String>UiPath.Orchestrator.Client.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Java.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OrchestratorClient</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap:VirtualizedContainerService.HintSize="1278,8785" sap2010:WorkflowViewState.IdRef="Sequence_71">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence sap:VirtualizedContainerService.HintSize="844,8762" sap2010:WorkflowViewState.IdRef="Sequence_72">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Sequence sap:VirtualizedContainerService.HintSize="810,8679" sap2010:WorkflowViewState.IdRef="Sequence_73">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+        <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Always" DisplayName="Use Browser Chrome: New Tab" sap:VirtualizedContainerService.HintSize="776,8459" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="a4b4504a-7b9a-4548-b0e5-67cce26bd1fc" Version="V2">
+          <uix:NApplicationCard.Body>
+            <ActivityAction x:TypeArguments="x:Object">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="742,8241" sap2010:WorkflowViewState.IdRef="Sequence_74">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <uix:NGoToUrl DisplayName="Go To URL" sap:VirtualizedContainerService.HintSize="708,115" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" Url="[item.ToString.Replace(&quot; &quot;,&quot;%20&quot;)]" Version="V3" />
+                <Sequence DisplayName="Sub Flow Sequence" sap:VirtualizedContainerService.HintSize="708,8064" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="674,123" sap2010:WorkflowViewState.IdRef="Delay_10" />
+                  <Assign sap:VirtualizedContainerService.HintSize="674,175" sap2010:WorkflowViewState.IdRef="Assign_24">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[autoDownload]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign sap:VirtualizedContainerService.HintSize="674,175" sap2010:WorkflowViewState.IdRef="Assign_22">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[subFinalDestinationUrl]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[item.ToString]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:InjectJsScript InputParameter="{x:Null}" ContinueOnError="True" DisplayName="Inject js script" sap:VirtualizedContainerService.HintSize="674,168" sap2010:WorkflowViewState.IdRef="InjectJsScript_7" ScriptCode="function(e){&#xA; var url = 'itsnotaurl.com';&#xA; try{&#xA;  url = window.location.href;&#xA; }catch(excp){}&#xA; return url;&#xA;}">
+                    <ui:InjectJsScript.ScriptOutput>
+                      <OutArgument x:TypeArguments="x:String">[subFinalDestinationUrl]</OutArgument>
+                    </ui:InjectJsScript.ScriptOutput>
+                    <ui:InjectJsScript.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="412349ef-0eb6-4268-b6db-850382fbb19b" WaitForReady="INTERACTIVE">
+                        <ui:Target.TimeoutMS>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:Target.TimeoutMS>
+                      </ui:Target>
+                    </ui:InjectJsScript.Target>
+                  </ui:InjectJsScript>
+                  <Delay Duration="00:00:10" sap:VirtualizedContainerService.HintSize="674,123" sap2010:WorkflowViewState.IdRef="Delay_4" />
+                  <If Condition="[Not alreadyFound]" sap:VirtualizedContainerService.HintSize="674,7213" sap2010:WorkflowViewState.IdRef="If_3">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="672,6547" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="638,6299" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:Int32" Name="saveFailedCount" />
+                          </Sequence.Variables>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign sap:VirtualizedContainerService.HintSize="604,175" sap2010:WorkflowViewState.IdRef="Assign_9">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Boolean">[pdfFound]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <DoWhile DisplayName="Do while" sap:VirtualizedContainerService.HintSize="604,6032" sap2010:WorkflowViewState.IdRef="DoWhile_1" Condition="[Not pdfFound And saveFailedCount &lt; 3]">
+                            <Sequence sap:VirtualizedContainerService.HintSize="558,5845" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <TryCatch DisplayName="Try catch" sap:VirtualizedContainerService.HintSize="524,5785" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                                <TryCatch.Try>
+                                  <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="522,4103" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:OnUiElementAppear FoundElement="{x:Null}" ContinueOnError="True" DisplayName="On Element Appear 'Button'" sap:VirtualizedContainerService.HintSize="488,475" sap2010:WorkflowViewState.IdRef="OnUiElementAppear_1" RepeatForever="False" WaitActive="False" WaitVisible="False">
+                                      <ui:OnUiElementAppear.Body>
+                                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_10">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:Boolean">[autoDownload]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                        </Sequence>
+                                      </ui:OnUiElementAppear.Body>
+                                      <ui:OnUiElementAppear.Target>
+                                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="eb148bba-151b-491f-8272-f985962a79c6" InformativeScreenshot="b2e1d1097d894953cb52d710de0c1e86" Selector="&lt;wnd app='chrome.exe' cls='#32770' idx='1' title='Save As' /&gt;&lt;wnd ctrlid='1' title='&amp;amp;Save' /&gt;" TimeoutMS="5000" WaitForReady="INTERACTIVE" />
+                                      </ui:OnUiElementAppear.Target>
+                                    </ui:OnUiElementAppear>
+                                    <If Condition="[Not autoDownload And Not subFinalDestinationUrl.Contains(&quot;cbre.ent.box.com&quot;)]" sap:VirtualizedContainerService.HintSize="488,1489" sap2010:WorkflowViewState.IdRef="If_2">
+                                      <If.Then>
+                                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,1260" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <If Condition="[saveFailedCount .Equals(3) And websiteName.Equals(&quot;CBRE-Email&quot;)]" sap:VirtualizedContainerService.HintSize="452,746" sap2010:WorkflowViewState.IdRef="If_22">
+                                            <If.Then>
+                                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,517" sap2010:WorkflowViewState.IdRef="Sequence_49">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_26">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="x:Int32">[saveFailedCount]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="x:Int32">0</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <ui:InjectJsScript InputParameter="{x:Null}" ScriptOutput="{x:Null}" ContinueOnError="True" DisplayName="Inject js script" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InjectJsScript_25" ScriptCode="function(e){&#xA;window.location.reload();&#xA;}">
+                                                  <ui:InjectJsScript.Target>
+                                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="79d17786-e94b-4db9-ab34-0bb108d5a663" WaitForReady="INTERACTIVE">
+                                                      <ui:Target.TimeoutMS>
+                                                        <InArgument x:TypeArguments="x:Int32" />
+                                                      </ui:Target.TimeoutMS>
+                                                    </ui:Target>
+                                                  </ui:InjectJsScript.Target>
+                                                </ui:InjectJsScript>
+                                                <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Delay_5" />
+                                              </Sequence>
+                                            </If.Then>
+                                            <If.Else>
+                                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                              </Sequence>
+                                            </If.Else>
+                                          </If>
+                                          <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Send hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="452,170" sap2010:WorkflowViewState.IdRef="SendHotkey_2" Key="p" KeyModifiers="Ctrl" SendWindowMessages="False" SpecialKey="False">
+                                            <ui:SendHotkey.Target>
+                                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="32ba61e3-4059-4230-9641-e88e318aacf1" WaitForReady="COMPLETE">
+                                                <ui:Target.TimeoutMS>
+                                                  <InArgument x:TypeArguments="x:Int32" />
+                                                </ui:Target.TimeoutMS>
+                                              </ui:Target>
+                                            </ui:SendHotkey.Target>
+                                          </ui:SendHotkey>
+                                          <Delay Duration="00:00:01" sap:VirtualizedContainerService.HintSize="452,123" sap2010:WorkflowViewState.IdRef="Delay_2" />
+                                          <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" DisplayName="Send hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="452,161" sap2010:WorkflowViewState.IdRef="SendHotkey_3" Key="enter" KeyModifiers="None" SendWindowMessages="False" SpecialKey="True">
+                                            <ui:SendHotkey.Target>
+                                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="4fb88870-6afc-492f-a57f-dcadc29ae78c" WaitForReady="INTERACTIVE">
+                                                <ui:Target.TimeoutMS>
+                                                  <InArgument x:TypeArguments="x:Int32" />
+                                                </ui:Target.TimeoutMS>
+                                              </ui:Target>
+                                            </ui:SendHotkey.Target>
+                                          </ui:SendHotkey>
+                                        </Sequence>
+                                      </If.Then>
+                                      <If.Else>
+                                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_69">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                        </Sequence>
+                                      </If.Else>
+                                    </If>
+                                    <Sequence sap:VirtualizedContainerService.HintSize="488,1746" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                      <Sequence.Variables>
+                                        <Variable x:TypeArguments="ui:GenericValue" Name="webPageType" />
+                                        <Variable x:TypeArguments="ui:GenericValue" Name="subWebPageType" />
+                                      </Sequence.Variables>
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <ui:GetValue ContinueOnError="{x:Null}" DisplayName="Get Text 'ComboBox'" sap:VirtualizedContainerService.HintSize="452,139" sap2010:WorkflowViewState.IdRef="GetValue_1">
+                                        <ui:GetValue.Target>
+                                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="04f834ff-d834-4b47-a58c-34cf8ea481a5" InformativeScreenshot="a179ae8fc53003f8349d7b816880e11a" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;&lt;wnd aaname='Explorer Pane' cls='DirectUIHWND' /&gt;&lt;wnd aaname='Save as type:' cls='ComboBox' /&gt;" WaitForReady="INTERACTIVE">
+                                            <ui:Target.TimeoutMS>
+                                              <InArgument x:TypeArguments="x:Int32" />
+                                            </ui:Target.TimeoutMS>
+                                          </ui:Target>
+                                        </ui:GetValue.Target>
+                                        <ui:GetValue.Value>
+                                          <OutArgument x:TypeArguments="ui:GenericValue">[subWebPageType]</OutArgument>
+                                        </ui:GetValue.Value>
+                                      </ui:GetValue>
+                                      <If Condition="[Not subWebPageType.Contains(&quot;Web Page, Complete&quot;)  And  Not subWebPageType.Contains(&quot;Web Page, HTML Only&quot;)  And Not subWebPageType.Contains(&quot;Webpage, HTML Only&quot;) And Not subWebPageType.Contains(&quot;Webpage, Complete&quot;) And Not subWebPageType.Contains(&quot;GIF Image&quot;) And Not subWebPageType.Contains(&quot;JPEG Image&quot;) And Not subWebPageType.Contains(&quot;PNG Image&quot;) And Not subWebPageType.Contains(&quot;XML Document&quot;)]" sap:VirtualizedContainerService.HintSize="452,1203" sap2010:WorkflowViewState.IdRef="If_20">
+                                        <If.Then>
+                                          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,874" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke getFileName workflow" sap:VirtualizedContainerService.HintSize="416,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_15" UnSafe="False" WorkflowFileName="getFileName.xaml">
+                                              <ui:InvokeWorkflowFile.Arguments>
+                                                <InArgument x:TypeArguments="x:String" x:Key="address">[address]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="city">[city]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="emailDate">[fileDate]</InArgument>
+                                                <InArgument x:TypeArguments="x:Int32" x:Key="subId">[subIds]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="isBrochure">Y</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="genericEmailFormat">[genericEmailFormat]</InArgument>
+                                                <OutArgument x:TypeArguments="x:String" x:Key="fileName">[fileName]</OutArgument>
+                                                <InArgument x:TypeArguments="x:Int32" x:Key="emailNumber">[emailNumber]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="emailHeader">[webPageFiller]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="destinationFolder">[destinationFolder]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="propertyType">[propertyType]</InArgument>
+                                                <InArgument x:TypeArguments="x:Int32" x:Key="pageNumber" />
+                                                <InArgument x:TypeArguments="x:String" x:Key="isArticle">[isArticle]</InArgument>
+                                                <InArgument x:TypeArguments="x:String" x:Key="websiteName">[websiteName]</InArgument>
+                                              </ui:InvokeWorkflowFile.Arguments>
+                                            </ui:InvokeWorkflowFile>
+                                            <ui:TypeInto DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="False" DisplayName="Type into 'Edit'" EmptyField="True" sap:VirtualizedContainerService.HintSize="416,188" sap2010:WorkflowViewState.IdRef="TypeInto_2" SendWindowMessages="False" SimulateType="False" Text="[fileName+ &quot;[k(tab)]&quot;]">
+                                              <ui:TypeInto.Target>
+                                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="150e1975-240e-408e-9858-db1eec5b8fc0" InformativeScreenshot="861fc5c99fad88d0de4f8696004018d8" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;&lt;wnd aaname='File name:' cls='ComboBox' /&gt;&lt;wnd ctrlid='1001' /&gt;" WaitForReady="INTERACTIVE">
+                                                  <ui:Target.TimeoutMS>
+                                                    <InArgument x:TypeArguments="x:Int32" />
+                                                  </ui:Target.TimeoutMS>
+                                                </ui:Target>
+                                              </ui:TypeInto.Target>
+                                            </ui:TypeInto>
+                                            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="416,139" sap2010:WorkflowViewState.IdRef="Click_3" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                              <ui:Click.CursorPosition>
+                                                <ui:CursorPosition Position="Center">
+                                                  <ui:CursorPosition.OffsetX>
+                                                    <InArgument x:TypeArguments="x:Int32" />
+                                                  </ui:CursorPosition.OffsetX>
+                                                  <ui:CursorPosition.OffsetY>
+                                                    <InArgument x:TypeArguments="x:Int32" />
+                                                  </ui:CursorPosition.OffsetY>
+                                                </ui:CursorPosition>
+                                              </ui:Click.CursorPosition>
+                                              <ui:Click.Target>
+                                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="df0533a0-6297-4531-9599-a57c4203bdb1" InformativeScreenshot="79b8745b95a8d7b7b8aca060791d6b41" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;&lt;wnd ctrlid='1' title='&amp;amp;Save' /&gt;" WaitForReady="INTERACTIVE">
+                                                  <ui:Target.TimeoutMS>
+                                                    <InArgument x:TypeArguments="x:Int32" />
+                                                  </ui:Target.TimeoutMS>
+                                                </ui:Target>
+                                              </ui:Click.Target>
+                                            </ui:Click>
+                                            <Assign sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_30">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Boolean">[savedApdf]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_27">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Int32">[maximumDownloads]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Int32">[maximumDownloads + 1]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                          </Sequence>
+                                        </If.Then>
+                                        <If.Else>
+                                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,190" sap2010:WorkflowViewState.IdRef="Sequence_51">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="416,130" sap2010:WorkflowViewState.IdRef="Click_6" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                                              <ui:Click.CursorPosition>
+                                                <ui:CursorPosition Position="Center">
+                                                  <ui:CursorPosition.OffsetX>
+                                                    <InArgument x:TypeArguments="x:Int32" />
+                                                  </ui:CursorPosition.OffsetX>
+                                                  <ui:CursorPosition.OffsetY>
+                                                    <InArgument x:TypeArguments="x:Int32" />
+                                                  </ui:CursorPosition.OffsetY>
+                                                </ui:CursorPosition>
+                                              </ui:Click.CursorPosition>
+                                              <ui:Click.Target>
+                                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="53939e66-4eba-4f1d-8d17-3b6c1e5fc962" InformativeScreenshot="3bede5ad0e6d2c4820ceb8e1c028ff79" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;&lt;wnd ctrlid='2' title='Cancel' /&gt;" WaitForReady="INTERACTIVE">
+                                                  <ui:Target.TimeoutMS>
+                                                    <InArgument x:TypeArguments="x:Int32" />
+                                                  </ui:Target.TimeoutMS>
+                                                </ui:Target>
+                                              </ui:Click.Target>
+                                            </ui:Click>
+                                          </Sequence>
+                                        </If.Else>
+                                      </If>
+                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke DuplicateFiles workflow" sap:VirtualizedContainerService.HintSize="452,146" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="DuplicateFiles.xaml">
+                                        <ui:InvokeWorkflowFile.Arguments>
+                                          <InArgument x:TypeArguments="x:String" x:Key="fileName">[fileName]</InArgument>
+                                          <InArgument x:TypeArguments="x:String" x:Key="extension">.pdf</InArgument>
+                                          <InArgument x:TypeArguments="x:String" x:Key="websiteName">[websiteName]</InArgument>
+                                        </ui:InvokeWorkflowFile.Arguments>
+                                      </ui:InvokeWorkflowFile>
+                                      <Assign sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_28">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Boolean">[pdfFound]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                    </Sequence>
+                                    <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_13">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">[subIds]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">[subIds + 1]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <ui:AppendLine File="{x:Null}" DisplayName="Append line" FileName="[&quot;log-&quot; + Now.ToString(&quot;MM-dd-yyyy&quot;) + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="488,158" sap2010:WorkflowViewState.IdRef="AppendLine_1" Text="[&quot;Saved as SUB PDF Document - Final UL - &quot; + subFinalDestinationUrl + &quot; - Original URL - &quot; + item.ToString]" UseDefaultEncoding="False" />
+                                  </Sequence>
+                                </TryCatch.Try>
+                                <TryCatch.Catches>
+                                  <Catch x:TypeArguments="s:AggregateException" sap:VirtualizedContainerService.HintSize="652,21" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ActivityAction x:TypeArguments="s:AggregateException">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="s:AggregateException" Name="exception" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,694" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <WriteLine DisplayName="Write line" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="[websiteName + &quot;---&quot; +  exception.Message.ToString]" />
+                                        <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_14">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Boolean">[pdfFound]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_29">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">[saveFailedCount]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">[saveFailedCount + 1]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" ContinueOnError="True" DisplayName="Send hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="488,161" sap2010:WorkflowViewState.IdRef="SendHotkey_4" Key="esc" KeyModifiers="None" SendWindowMessages="False" SpecialKey="True">
+                                          <ui:SendHotkey.Target>
+                                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="7eafc7e3-d9d0-47cc-a1d2-b0c95fd7372c" WaitForReady="INTERACTIVE">
+                                              <ui:Target.TimeoutMS>
+                                                <InArgument x:TypeArguments="x:Int32" />
+                                              </ui:Target.TimeoutMS>
+                                            </ui:Target>
+                                          </ui:SendHotkey.Target>
+                                        </ui:SendHotkey>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </Catch>
+                                  <Catch x:TypeArguments="ui:SelectorNotFoundException" sap:VirtualizedContainerService.HintSize="652,21" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ActivityAction x:TypeArguments="ui:SelectorNotFoundException">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="ui:SelectorNotFoundException" Name="exception" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,694" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <WriteLine DisplayName="Write line" sap:VirtualizedContainerService.HintSize="488,123" sap2010:WorkflowViewState.IdRef="WriteLine_2" Text="[saveFailedCount.ToString  + websiteName + &quot;---&quot; + exception.Message.ToString]" />
+                                        <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_15">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Boolean">[pdfFound]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_25">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">[saveFailedCount]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">[saveFailedCount + 1]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <ui:SendHotkey DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" Activate="True" ClickBeforeTyping="False" ContinueOnError="True" DisplayName="Send hotkey" EmptyField="False" sap:VirtualizedContainerService.HintSize="488,161" sap2010:WorkflowViewState.IdRef="SendHotkey_5" Key="esc" KeyModifiers="None" SendWindowMessages="False" SpecialKey="True">
+                                          <ui:SendHotkey.Target>
+                                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="{x:Null}" Id="a67df8fa-4142-4b41-a940-e34594474664" WaitForReady="INTERACTIVE">
+                                              <ui:Target.TimeoutMS>
+                                                <InArgument x:TypeArguments="x:Int32" />
+                                              </ui:Target.TimeoutMS>
+                                            </ui:Target>
+                                          </ui:SendHotkey.Target>
+                                        </ui:SendHotkey>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </Catch>
+                                </TryCatch.Catches>
+                                <TryCatch.Finally>
+                                  <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="522,90" sap2010:WorkflowViewState.IdRef="Sequence_70">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                  </Sequence>
+                                </TryCatch.Finally>
+                              </TryCatch>
+                            </Sequence>
+                          </DoWhile>
+                        </Sequence>
+                        <ui:InvokeCode ContinueOnError="{x:Null}" Code="openedLinks.Add(destinationUrl)&#xA;openedLinks.Add(url)" DisplayName="Invoke code" sap:VirtualizedContainerService.HintSize="638,188" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                          <ui:InvokeCode.Arguments>
+                            <InOutArgument x:TypeArguments="scg:List(x:String)" x:Key="openedLinks">[alreadySavedLinks]</InOutArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="destinationUrl">[subFinalDestinationUrl]</InArgument>
+                            <InArgument x:TypeArguments="x:String" x:Key="url">[item.ToString]</InArgument>
+                          </ui:InvokeCode.Arguments>
+                        </ui:InvokeCode>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="672,534" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:OnUiElementAppear FoundElement="{x:Null}" ContinueOnError="True" DisplayName="On Element Appear 'Button'" sap:VirtualizedContainerService.HintSize="638,316" sap2010:WorkflowViewState.IdRef="OnUiElementAppear_2" RepeatForever="True" WaitActive="False" WaitVisible="False">
+                          <ui:OnUiElementAppear.Body>
+                            <ui:Click DelayBefore="{x:Null}" DelayMS="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DisplayName="Click 'Button'" sap:VirtualizedContainerService.HintSize="400,107" sap2010:WorkflowViewState.IdRef="Click_5" KeyModifiers="None" MouseButton="BTN_LEFT" SendWindowMessages="False" SimulateClick="False">
+                              <ui:Click.CursorPosition>
+                                <ui:CursorPosition Position="Center">
+                                  <ui:CursorPosition.OffsetX>
+                                    <InArgument x:TypeArguments="x:Int32" />
+                                  </ui:CursorPosition.OffsetX>
+                                  <ui:CursorPosition.OffsetY>
+                                    <InArgument x:TypeArguments="x:Int32" />
+                                  </ui:CursorPosition.OffsetY>
+                                </ui:CursorPosition>
+                              </ui:Click.CursorPosition>
+                              <ui:Click.Target>
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="505f62f2-9032-4e9c-9bc4-7ab86743bec1" InformativeScreenshot="c62604a4733f5fb7c6ce1d588dafc7a9" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;&lt;wnd ctrlid='2' title='Cancel' /&gt;" WaitForReady="INTERACTIVE">
+                                  <ui:Target.TimeoutMS>
+                                    <InArgument x:TypeArguments="x:Int32" />
+                                  </ui:Target.TimeoutMS>
+                                </ui:Target>
+                              </ui:Click.Target>
+                            </ui:Click>
+                          </ui:OnUiElementAppear.Body>
+                          <ui:OnUiElementAppear.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="2bd4e3fe-f75e-49a9-a682-fe10a03388fd" InformativeScreenshot="b2e1d1097d894953cb52d710de0c1e86" Selector="&lt;wnd app='chrome.exe' cls='#32770' idx='1' title='Save As' /&gt;&lt;wnd ctrlid='1' title='&amp;amp;Save' /&gt;" TimeoutMS="100" WaitForReady="INTERACTIVE" />
+                          </ui:OnUiElementAppear.Target>
+                        </ui:OnUiElementAppear>
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append line" FileName="[&quot;log-&quot; + Now.ToString(&quot;MM-dd-yyyy&quot;) + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="638,158" sap2010:WorkflowViewState.IdRef="AppendLine_2" Text="[&quot;Already Opened URL - Final URL - &quot; + subFinalDestinationUrl + &quot; - Original URL - &quot; + item.ToString]" UseDefaultEncoding="False" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </Sequence>
+            </ActivityAction>
+          </uix:NApplicationCard.Body>
+          <uix:NApplicationCard.TargetApp>
+            <uix:TargetApp Area="-8, -8, 1936, 1176" BrowserType="Chrome" IconBase64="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" sap2010:WorkflowViewState.IdRef="TargetApp_1" InformativeScreenshot="d2f7654a6155f9a46907eb0d81244afd.png" Selector="&lt;html app='chrome.exe' title='New Tab' /&gt;" Title="New Tab" Url="chrome://newtab/" />
+          </uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard>
+      </Sequence>
+    </Sequence>
+  </Sequence>
+</Activity>

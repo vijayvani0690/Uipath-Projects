@@ -1,0 +1,248 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="CX_Logout" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="CX_Logout_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.CV</x:String>
+      <x:String>UiPath.CV.Activities</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.CV.Activities.Interfaces</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Java.Activities</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.CV.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="CX_Logout" sap:VirtualizedContainerService.HintSize="1278,2435" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence sap:VirtualizedContainerService.HintSize="562,2412" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="ui:UiElement" Name="foundElement" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:WaitUiElementAppear WaitActive="{x:Null}" WaitVisible="{x:Null}" ContinueOnError="True" DisplayName="Find Element 'P'" FoundElement="[foundElement]" sap:VirtualizedContainerService.HintSize="528,139" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_1">
+        <ui:WaitUiElementAppear.Target>
+          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="aa07d42f-227a-404f-bfdf-420f6d7d9f1f" InformativeScreenshot="a5c358dd907ca3c7a4e469b0949f1419" Selector="&lt;html app='chrome.exe' title='*Crexi.com' /&gt;&lt;webctrl class='mat-mdc-button-touch-target' css-selector='body&amp;gt;crx-app&amp;gt;div&amp;gt;crx-home-page&amp;gt;crx-normal-page&amp;gt;div&amp;gt;crx-main-header-nav&amp;gt;div&amp;gt;crx-header-toolbar&amp;gt;mat-toolbar&amp;gt;crx-header-nav-items&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;span' tag='SPAN' /&gt;" TimeoutMS="5000">
+            <ui:Target.WaitForReady>
+              <InArgument x:TypeArguments="ui:WaitForReady" />
+            </ui:Target.WaitForReady>
+          </ui:Target>
+        </ui:WaitUiElementAppear.Target>
+      </ui:WaitUiElementAppear>
+      <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="528,2190" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+        <TryCatch.Try>
+          <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="526,1678" sap2010:WorkflowViewState.IdRef="Sequence_10">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If Condition="[foundElement.IsValid]" sap:VirtualizedContainerService.HintSize="492,1618" sap2010:WorkflowViewState.IdRef="If_2">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="490,1398" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="456,123" sap2010:WorkflowViewState.IdRef="WriteLine_2" Text=" LOGGED IN" />
+                  <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Use Browser Chrome: Commercial Real Estate for Sale &amp; Lease | Crexi.com" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="456,1215" sap2010:WorkflowViewState.IdRef="NApplicationCard_3" InteractionMode="DebuggerApi" IsDisplayNameAuto="True" ScopeGuid="696c6ddf-8d4c-4412-a5d5-7bc6c5cfea5d" Version="V2">
+                    <uix:NApplicationCard.Body>
+                      <ActivityAction x:TypeArguments="x:Object">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="454,1021" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'SPAN'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="420,194" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="696c6ddf-8d4c-4412-a5d5-7bc6c5cfea5d" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="crexi.com" CVScreenId="06c12f88-e526-44e5-a692-50ccc7369811" CvElementArea="1872, 135, 43, 37" CvType="Icon" DesignTimeRectangle="1872, 136, 40, 40" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;crx-app&amp;gt;div&amp;gt;crx-home-page&amp;gt;crx-normal-page&amp;gt;div&amp;gt;crx-main-header-nav&amp;gt;div&amp;gt;crx-header-toolbar&amp;gt;mat-toolbar&amp;gt;crx-header-nav-items&amp;gt;div&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;span' tag='SPAN' /&gt;" Guid="4be2f471-3ec4-4702-a399-5427339b50c3" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMMSURBVFhH5ZjPitNQFMZ9CZc+hTsfwpVbXyHUUMiiDFbsIshsipRBwTC7DsxiCs7CgoJ1IwoSVxJkwC4qMovCMJSU/j3mS3PTm/T2JrlNUosffJCbc5L+5sy5f9o7dGD6/4AXiwXNZjOaTCY0Ho99u67rm40RQw5yd5US8HK5pOl0GoFLazyDZ/EOFWUCZqAiEBXHwb//uKLHTxp078Ej37jGPV6pgefzuVJFk4xWgQAGyLv3H0aMezx0KuA8qxo362tUMw7LjBhTIjAmjOiD8jKTqLrMiDFJgYuGhZl2Bi6yDXjn0hKYYKKXF2EUBlKedFhmilgNZGZVBhiqCUgY1zwstAFcVivwRoHS7oIRYFRX9MKyjGLx4LiO74gR4H1UN8msx5kiwGX3bhqDiVcIjPKLHpC7T51nGmmaRq+/rO71L+r+GNZP7Vi+528W6UFce96hfjwuMN8mITD2dFGy3HJgrdKi3g2fP6TeyyCWAZidN6AQWG1XSwD23Pp0u84f9qhZWcfSAoONKQRW618JsGGs/vUvunQd5A/emn7M8GJZgPk+Lg74xCKrilidzn8i5lD7CGODrNPW7sCixGRLgF99Jees5l/Xzhxy7WCyPT0n53M2YJipUGD39yWZuK5a1H6j+/fNdwNy8wDOvSUA7A7o0lzFfVeOqfvHy8sIvFMPO+8/0NUoGLMKajVqO6t7UWCXhh+bIbDe6tEQz+UBnGpZ+9WhBpalaoOaLZNqegBy3KVBkBMHdkd2MPm8yWYH78kILFzWUm0co2uyL5pUN1b9qBs1apx0ybld52wAe7bRv0dtcoJxVmDhxqG2NZdj4dYMqU28Ys33LxQBPrjj5b4P8CJLD/DQv1TleHWhDeB9fAkVGQzx6kIbwFCZX/O3GQwiCYGhfbaGqBWYtgJDZfxUFTe/q4kkBYbKhE6ChRKBoTLaQ9YGvFIBQ0X9oI13bptgIqUGhrDM5FltvEu0dMmUCZiJgatUHM+ogDIpAfPCSQrHP0wYwPB/BBsjhhz+1KWqnYHL1oEBE/0FsF9zWlyCadwAAAAASUVORK5CYII=" InformativeScreenshot="6078b7b5fa777fe1e993d9b00244c866.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Commercial Real Estate for Sale &amp;amp; Lease | Crexi.com' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Log out'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="420,194" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="696c6ddf-8d4c-4412-a5d5-7bc6c5cfea5d" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="crexi.com" CVScreenId="a28867c3-adfa-4138-8f4b-9653df38f500" CvTextArea="1648, 514, 73, 16" CvTextArgument="G&gt; Log out" CvType="Text" DesignTimeRectangle="1643, 505, 264, 36" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' Log out ' tag='A' /&gt;" Guid="7b6ab588-a13b-47a5-8c17-133b6ede5804" InformativeScreenshot="bcd115c86517e6364a50cd7e9d2760f7.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Crexi.com' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'SPAN'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="420,194" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="696c6ddf-8d4c-4412-a5d5-7bc6c5cfea5d" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="crexi.com" CVScreenId="551701dc-abb1-40fd-aab0-4a28a35a59f8" DesignTimeRectangle="1056, 722, 123, 38" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl class='mdc-button mat-mdc-button-base mat-mdc-button cui-button-primary mat-unthemed' tag='BUTTON' /&gt;" Guid="8c009f1c-365b-41f2-8879-5377beceb334" InformativeScreenshot="46dd5406f631323f60e9b12b9219a941.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Crexi.com' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="None" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'SPAN'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="420,194" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="696c6ddf-8d4c-4412-a5d5-7bc6c5cfea5d" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="crexi.com" CVScreenId="d9bf47e7-44b7-41e3-bbf3-b0a3fb05cba1" CvElementArea="1841, 190, 72, 36" CvTextArea="1854, 200, 46, 17" CvTextArgument="Sign in" CvType="Button" DesignTimeRectangle="1844, 193, 67, 30" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl css-selector='body&amp;gt;crx-app&amp;gt;div&amp;gt;crx-home-page&amp;gt;crx-normal-page&amp;gt;div&amp;gt;crx-main-header-nav&amp;gt;div&amp;gt;crx-header-toolbar&amp;gt;mat-toolbar&amp;gt;crx-header-nav-items&amp;gt;div&amp;gt;div&amp;gt;button&amp;gt;span' idx='5' tag='SPAN' /&gt;" Guid="9f81a767-bf1f-4b4a-a70f-94b882d0068c" InformativeScreenshot="578c9d362195973c97d820617c6767f6.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Crexi.com' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                          <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Log In'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="420,185" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="SameAsCard" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="696c6ddf-8d4c-4412-a5d5-7bc6c5cfea5d" Version="V5">
+                            <uix:NClick.Target>
+                              <uix:TargetAnchorable BrowserURL="crexi.com" CVScreenId="460f3e86-af71-4e9d-b288-0c7b7e5250cb" CvElementArea="966, 246, 248, 65" CvTextArea="1061, 268, 57, 22" CvTextArgument="Log In" CvType="Button" DesignTimeRectangle="969, 248, 243, 62" ElementType="Button" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname=' Log In ' aria-role='tab' tag='BUTTON' type='button' /&gt;" Guid="c68e2d14-b973-4324-b0e7-14db8c96a90a" InformativeScreenshot="ee8d95057d893fc680df32a5a6785816.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*Crexi.com' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive" />
+                            </uix:NClick.Target>
+                          </uix:NClick>
+                        </Sequence>
+                      </ActivityAction>
+                    </uix:NApplicationCard.Body>
+                    <uix:NApplicationCard.OCREngine>
+                      <ActivityFunc x:TypeArguments="sd:Image, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))">
+                        <ActivityFunc.Argument>
+                          <DelegateInArgument x:TypeArguments="sd:Image" Name="Image" />
+                        </ActivityFunc.Argument>
+                      </ActivityFunc>
+                    </uix:NApplicationCard.OCREngine>
+                    <uix:NApplicationCard.TargetApp>
+                      <uix:TargetApp Area="-8, -8, 1936, 1176" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="b9bc17d67ec854b3d9325c051c1147ef.jpg" Selector="&lt;html app='chrome.exe' title='Commercial Real Estate for Sale &amp;amp; Lease | Crexi.com' /&gt;" Url="https://www.crexi.com/" Version="V2">
+                        <uix:TargetApp.Arguments>
+                          <InArgument x:TypeArguments="x:String" />
+                        </uix:TargetApp.Arguments>
+                        <uix:TargetApp.WorkingDirectory>
+                          <InArgument x:TypeArguments="x:String" />
+                        </uix:TargetApp.WorkingDirectory>
+                      </uix:TargetApp>
+                    </uix:NApplicationCard.TargetApp>
+                  </uix:NApplicationCard>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="490,90" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </TryCatch.Try>
+        <TryCatch.Catches>
+          <Catch x:TypeArguments="s:NullReferenceException" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+            <ActivityAction x:TypeArguments="s:NullReferenceException">
+              <ActivityAction.Argument>
+                <DelegateInArgument x:TypeArguments="s:NullReferenceException" Name="exception" />
+              </ActivityAction.Argument>
+              <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="526,257" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence sap:VirtualizedContainerService.HintSize="492,197" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <WriteLine DisplayName="Write Line" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="WriteLine_1" Text="nOT LOGGED IN" />
+                </Sequence>
+              </Sequence>
+            </ActivityAction>
+          </Catch>
+        </TryCatch.Catches>
+        <TryCatch.Finally>
+          <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="526,90" sap2010:WorkflowViewState.IdRef="Sequence_11">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </Sequence>
+        </TryCatch.Finally>
+      </TryCatch>
+    </Sequence>
+  </Sequence>
+</Activity>

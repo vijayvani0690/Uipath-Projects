@@ -1,0 +1,15 @@
+﻿2026-04-16 08:26:09 - Start -----Start----- 
+ 04-16-2026 08:26:09
+-------End------
+2026-04-16 08:28:31 - Start -----Start----- 
+ 04-16-2026 08:28:31
+-------End------
+2026-04-16 08:30:21 - Start -----Start----- 
+ 04-16-2026 08:30:21
+-------End------
+2026-04-16 08:41:52 - https://www.crexi.com -----Start----- 
+https://www.crexi.com/properties/1701466/california-15250-whittier-blvd---trophy-retailmedical-building####https://www.crexi.com/properties/1792778/california-601-tamalpais-dr####https://www.crexi.com/properties/1792007/california-3639-franklin-blvd####https://www.crexi.com/properties/1778325/california-22017-22029-s-figueroa-st####https://www.crexi.com/properties/1778455/california-high-traffic-retail-opportunity####https://www.crexi.com/properties/1778101/california-towing-yard-auto-sales-dispatch####https://www.crexi.com/properties/1778032/california-1524-w-commonwealth-ave####https://www.crexi.com/properties/1777962/california-3-bay-operational-servicegas-station-for-sale####https://www.crexi.com/properties/1776952/california-palmdale-corporate-plaza####https://www.crexi.com/properties/1776162/california-acosta-firewood####https://www.crexi.com/properties/1774948/california-ll-hawaiian-bbq####https://www.crexi.com/properties/1769832/california-2669-e-gage-ave####https://www.crexi.com/properties/1769804/california-633-s-san-fernando-blvd####https://www.crexi.com/properties/1767821/california-bluerock-center-parcel-dLength - 2
+-------End------
+2026-04-16 08:41:53 - Crexi Sale - Automation -----Start----- 
+https://www.crexi.com/properties/1701466/california-15250-whittier-blvd---trophy-retailmedical-building####https://www.crexi.com/properties/1792778/california-601-tamalpais-dr
+-------End------

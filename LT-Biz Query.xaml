@@ -1,0 +1,359 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="LT_Biz_Query" this:LT_Biz_Query.isAutomation="False" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="isAutomation" Type="InArgument(x:Boolean)" />
+    <x:Property Name="idList" Type="InArgument(s:String[])" />
+    <x:Property Name="websiteName" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>648,2691</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>LT_Biz_Query_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Java.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="LT_Biz_Query" sap:VirtualizedContainerService.HintSize="722,2686" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Default="C:\ProgramData\UiPath\Packages\looplink-cbre\" Name="baseFolder" />
+      <Variable x:TypeArguments="x:String" Name="destinationFolder" />
+      <Variable x:TypeArguments="x:TimeSpan" Name="delayTime" />
+      <Variable x:TypeArguments="s:String[]" Name="pdfList" />
+      <Variable x:TypeArguments="s:String[]" Name="ignoreList" />
+      <Variable x:TypeArguments="sd:DataTable" Name="execlDT" />
+      <Variable x:TypeArguments="sd:DataRow" Name="websiteMetaData" />
+      <Variable x:TypeArguments="x:String" Name="automationData" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="counter" />
+      <Variable x:TypeArguments="scg:List(x:String)" Default="[new List(Of String)]" Name="alreadyOpenedLinks" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Common-InitialSetup workflow" sap:VirtualizedContainerService.HintSize="470,145" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Common-InitialSetup.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InOutArgument x:TypeArguments="x:String" x:Key="baseFolder">[baseFolder]</InOutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="destinationFolder">[destinationFolder]</OutArgument>
+        <OutArgument x:TypeArguments="x:TimeSpan" x:Key="delayTime">[delayTime]</OutArgument>
+        <OutArgument x:TypeArguments="s:String[]" x:Key="pdfList">[pdfList]</OutArgument>
+        <OutArgument x:TypeArguments="s:String[]" x:Key="ignoreList">[ignoreList]</OutArgument>
+        <OutArgument x:TypeArguments="s:String[]" x:Key="importantList" />
+        <OutArgument x:TypeArguments="s:String[]" x:Key="dontSavePageList" />
+        <OutArgument x:TypeArguments="s:String[]" x:Key="delayList" />
+        <OutArgument x:TypeArguments="x:String" x:Key="emailAccount" />
+        <OutArgument x:TypeArguments="x:String" x:Key="emailFolder" />
+        <InArgument x:TypeArguments="x:Boolean" x:Key="isAutomation">[isAutomation]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:ReadRange AddHeaders="True" DataTable="[execlDT]" DisplayName="Read range" sap:VirtualizedContainerService.HintSize="470,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" Range="A1" SheetName="Sheet1" WorkbookPath="AllURLs.xlsx" />
+    <If Condition="[Not isAutomation]" sap:VirtualizedContainerService.HintSize="470,252" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,25" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InputDialog OptionsString="{x:Null}" DisplayName="Input dialog" sap:VirtualizedContainerService.HintSize="382,315" sap2010:WorkflowViewState.IdRef="InputDialog_1" IsPassword="False" Label="Please enter website name" Options="[{&quot;Loopnet-1&quot;,&quot;Biz Buy Sell-0&quot;}]" Title="Website Name">
+            <ui:InputDialog.Result>
+              <OutArgument x:TypeArguments="x:String">[websiteName]</OutArgument>
+            </ui:InputDialog.Result>
+          </ui:InputDialog>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <Assign sap:VirtualizedContainerService.HintSize="470,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataRow">[websiteMetaData]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataRow">[execlDT.Rows(Integer.Parse(websiteName.Split("-")(1)))]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[Not isAutomation]" sap:VirtualizedContainerService.HintSize="470,423" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="416,196" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Extract-All-Ids-From-Search workflow" sap:VirtualizedContainerService.HintSize="382,136" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Extract-All-Ids-From-Search - V5.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <OutArgument x:TypeArguments="s:String[]" x:Key="idList">[idList]</OutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="url">[websiteMetaData.Item(4).ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="idListJs">[websiteMetaData.Item(1).ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="pagesAvailable">[websiteMetaData.Item(5).ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="nextButtonPath">[websiteMetaData.Item(6).ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="nextButtonPath2">[websiteMetaData.Item(7).ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="nextPageCode">[websiteMetaData.Item(30).ToString]</InArgument>
+              <InArgument x:TypeArguments="x:Boolean" x:Key="isAutomation">[isAutomation]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="autmationData">[automationData]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="websiteName">[websiteName]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="hasStop">[websiteMetaData.Item(31).ToString]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="instructions">[websiteMetaData.Item(32).ToString]</InArgument>
+              <InArgument x:TypeArguments="x:Boolean" x:Key="isCrexiSale">False</InArgument>
+              <InArgument x:TypeArguments="sd:DataRow" x:Key="crexiSaleMetaDataRow" />
+              <InArgument x:TypeArguments="x:String" x:Key="crexiType">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_9">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="470,1609" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[idList]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="x:String">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:String" Name="currentUrl" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="468,1438" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign sap:VirtualizedContainerService.HintSize="434,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[counter]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[counter + 1]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="[&quot;Property Processed -  &quot; + Now.ToString(&quot;MM-dd-yyyy&quot;) + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="434,165" sap2010:WorkflowViewState.IdRef="AppendLine_1" Text="[websiteName + &quot; - &quot; +  counter.ToString + &quot; - &quot;  + currentUrl + &quot; Started Processing&quot;]" UseDefaultEncoding="False" />
+            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="434,1099" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+              <TryCatch.Try>
+                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="416,196" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke ProcessPage workflow" sap:VirtualizedContainerService.HintSize="382,136" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ProcessPage - V5.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="url">[currentUrl]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="destinationFolder">[destinationFolder]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="baseFolder">[baseFolder]</InArgument>
+                      <InArgument x:TypeArguments="s:String[]" x:Key="pdflist">[pdfList]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="id">[counter.ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="addressJs">[websiteMetaData.Item(2).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="cityJs">[websiteMetaData.Item(3).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="relativePath">[websiteMetaData.Item(12).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="mainURL">[websiteMetaData.Item(13).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="webPageFiller">[websiteMetaData.Item(14).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="savePage">[websiteMetaData.Item(15).ToString]</InArgument>
+                      <InOutArgument x:TypeArguments="scg:List(x:String)" x:Key="alreadySavedLinks">[alreadyOpenedLinks]</InOutArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="propertyTypeJS">[websiteMetaData.Item(17).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="fileDate">
+                        <Literal x:TypeArguments="x:String" Value="" />
+                      </InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="websiteName">[websiteName]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="pageExtractionJs">[websiteMetaData.Item(19).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="genericEmailFormat">N</InArgument>
+                      <InArgument x:TypeArguments="x:Int32" x:Key="emailNumber">[counter]</InArgument>
+                      <InArgument x:TypeArguments="s:String[]" x:Key="ignoreList">[ignoreList]</InArgument>
+                      <InOutArgument x:TypeArguments="x:Int32" x:Key="pageNumber" />
+                      <InOutArgument x:TypeArguments="x:Int32" x:Key="subIds" />
+                      <InArgument x:TypeArguments="x:String" x:Key="articleTitleJs">[websiteMetaData.Item(24).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="isArticle">[websiteMetaData.Item(23).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="argument1" />
+                      <InArgument x:TypeArguments="x:String" x:Key="articleDateJS">[websiteMetaData.Item(29).ToString]</InArgument>
+                      <OutArgument x:TypeArguments="x:Boolean" x:Key="savedAPdf" />
+                      <InArgument x:TypeArguments="x:String" x:Key="websiteDelay">[websiteMetaData.Item(33).ToString]</InArgument>
+                      <InArgument x:TypeArguments="x:Boolean" x:Key="isCrexiSale">False</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="crexiSaleDate" />
+                      <InArgument x:TypeArguments="x:String" x:Key="crexiSaleState">
+                        <Literal x:TypeArguments="x:String" Value="" />
+                      </InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="454,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                    </ActivityAction.Argument>
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="[&quot;Error List &quot; + Now.ToString(&quot;MM-dd-yyyy&quot;) + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="416,133" sap2010:WorkflowViewState.IdRef="AppendLine_2" Text="[websiteName + &quot; - &quot; + currentUrl + &quot; -- &quot; + exception.Message]" UseDefaultEncoding="False" />
+                  </ActivityAction>
+                </Catch>
+                <Catch x:TypeArguments="ui:SelectorNotFoundException" sap:VirtualizedContainerService.HintSize="454,21" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="ui:SelectorNotFoundException">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="ui:SelectorNotFoundException" Name="exception" />
+                    </ActivityAction.Argument>
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="[&quot;Error List &quot; + Now.ToString(&quot;MM-dd-yyyy&quot;) + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="416,133" sap2010:WorkflowViewState.IdRef="AppendLine_3" Text="[websiteName + &quot; - &quot; + currentUrl + &quot; -- &quot; + exception.Message]" UseDefaultEncoding="False" />
+                  </ActivityAction>
+                </Catch>
+                <Catch x:TypeArguments="ui:ElementNotSetException" sap:VirtualizedContainerService.HintSize="454,21" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="ui:ElementNotSetException">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="ui:ElementNotSetException" Name="exception" />
+                    </ActivityAction.Argument>
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="[&quot;Error List &quot; + Now.ToString(&quot;MM-dd-yyyy&quot;) + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="416,133" sap2010:WorkflowViewState.IdRef="AppendLine_4" Text="[websiteName + &quot; - &quot; + currentUrl + &quot; -- &quot; + exception.Message]" UseDefaultEncoding="False" />
+                  </ActivityAction>
+                </Catch>
+                <Catch x:TypeArguments="s:NullReferenceException" sap:VirtualizedContainerService.HintSize="454,21" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="s:NullReferenceException">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:NullReferenceException" Name="exception" />
+                    </ActivityAction.Argument>
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="[&quot;Error List &quot; + Now.ToString(&quot;MM-dd-yyyy&quot;) + &quot;.txt&quot;]" sap:VirtualizedContainerService.HintSize="416,133" sap2010:WorkflowViewState.IdRef="AppendLine_5" Text="[websiteName + &quot; - &quot; + currentUrl + &quot; -- &quot; + exception.Message]" UseDefaultEncoding="False" />
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+              <TryCatch.Finally>
+                <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="416,89" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </TryCatch.Finally>
+            </TryCatch>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+    </ui:ForEach>
+  </Sequence>
+</Activity>

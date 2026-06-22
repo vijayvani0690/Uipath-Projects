@@ -1,0 +1,18 @@
+﻿2026-05-23 12:29:13 - Start -----Start----- 
+ 05-23-2026 12:29:13
+-------End------
+2026-05-23 12:33:45 - Start -----Start----- 
+ 05-23-2026 12:33:45
+-------End------
+2026-05-23 12:49:41 - Start -----Start----- 
+ 05-23-2026 12:49:41
+-------End------
+2026-05-23 12:53:14 - https://www.crexi.com -----Start----- 
+https://www.crexi.com/properties/1701466/california-15250-whittier-blvd---trophy-retailmedical-building####https://www.crexi.com/properties/1792778/california-601-tamalpais-dr####https://www.crexi.com/properties/1792007/california-3639-franklin-blvd####https://www.crexi.com/properties/1778325/california-22017-22029-s-figueroa-st####https://www.crexi.com/properties/1778455/california-high-traffic-retail-opportunity####https://www.crexi.com/properties/1778101/california-towing-yard-auto-sales-dispatch####https://www.crexi.com/properties/1778032/california-1524-w-commonwealth-ave####https://www.crexi.com/properties/1776952/california-palmdale-corporate-plaza####https://www.crexi.com/properties/1776162/california-acosta-firewood####https://www.crexi.com/properties/1774952/california-12210-venice-boulevard####https://www.crexi.com/properties/1769832/california-2669-e-gage-ave####https://www.crexi.com/properties/1769804/california-633-s-san-fernando-blvd####https://www.crexi.com/properties/1767821/california-bluerock-center-parcel-d####https://www.crexi.com/properties/1768852/california-3200-3258-stockton-blvd####https://www.crexi.com/properties/1769523/california-former-bank-of-america---double-drive-thru---1-acre-lotLength - 2
+-------End------
+2026-05-23 12:53:14 - Crexi Sale - Automation -----Start----- 
+https://www.crexi.com/properties/1701466/california-15250-whittier-blvd---trophy-retailmedical-building####https://www.crexi.com/properties/1792778/california-601-tamalpais-dr
+-------End------
+2026-05-23 01:39:16 - Start -----Start----- 
+ 05-23-2026 01:39:16
+-------End------
